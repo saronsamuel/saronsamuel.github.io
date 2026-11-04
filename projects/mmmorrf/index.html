@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MMMORRF · Saron Samuel</title>
+    <meta name="description" content="A multimodal, multilingual video retrieval system that stops over-indexing on visual content and actually listens to a video, too." />
+    <meta property="og:title" content="MMMORRF: Fusing Every Modality a Video Has to Offer" />
+    <meta property="og:url" content="https://saronsamuel.com/projects/mmmorrf/" />
+    <meta property="og:description" content="A multimodal, multilingual video retrieval system that stops over-indexing on visual content and actually listens to a video, too." />
+    <link rel="canonical" href="https://saronsamuel.com/projects/mmmorrf/" />
+    <link rel="icon" href="/assets/img/prof_pic.jpg" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <nav class="masthead__inner">
+        <ul class="masthead__menu">
+          <li class="masthead__menu-item--lg"><a href="/">Saron Samuel</a></li>
+          <li><a href="/#news">News</a></li>
+          <li><a href="/#publications">Publications</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/assets/pdf/final_cv.pdf">CV</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <article class="project">
+        <a class="back-link" href="/#projects">&larr; All projects</a>
+        <h1>MMMORRF: Fusing Every Modality a Video Has to Offer</h1>
+        <p class="lede">A multimodal, multilingual video retrieval system that stops over-indexing on visual content and actually listens to a video, too.</p>
+        <p>A video is never just its pixels. It's the on-screen text, the narration, the background audio, the dialogue — often in a different language than whatever caption or query you'd write to search for it. Most of the leading video retrieval systems at the time we started this project, like VAST and LanguageBind, were built on top of vision-language models, which meant they inherited a strong bias toward the visual channel and mostly ignored everything else a video was saying.</p>
+        <p><strong>MMMORRF</strong> (Multimodal Multilingual Modularized Reciprocal Rank Fusion) was our answer to that: extract signal from <em>every</em> modality — visual features, on-screen text via OCR, and speech via ASR, across languages — and combine the resulting rankings with a modularized, modality-aware weighted reciprocal rank fusion, rather than trying to force everything into one shared embedding space.</p>
+        <p>The "modularized" part matters as much as the "multimodal" part. Instead of one monolithic model that has to jointly represent every modality (and that inevitably ends up dominated by whichever modality it was pretrained on), each modality gets its own retrieval pipeline, and fusion happens at the ranking level, where we can weight modalities according to how much signal they actually carry for a given query.</p>
+        <p>Tested on the MultiVENT 2.0 and TVR benchmarks, MMMORRF improved nDCG@20 by 81% over leading multimodal encoders and by 37% over the best single-modality retrieval approach. The gains were largest on exactly the queries that trip up vision-only systems: ones where the answer is spoken or written on screen rather than depicted.</p>
+        <p>This was a large team effort with Dan DeGenaro, Jimena Guallar-Blasco, Kate Sanders, Oluwaseun Eisape, Tanner Spendlove, Arun Reddy, Alexander Martin, Andrew Yates, Eugene Yang, Cameron Carpenter, David Etter, Efsun Kayi, Matthew Wiesner, Kenton Murray, and Reno Kriz, presented as a demo at SIGIR 2025. <a href="https://dl.acm.org/doi/10.1145/3726302.3730157">Paper (ACM DL)</a> · <a href="https://arxiv.org/abs/2503.20698">arXiv version</a>.</p>
+        <p><a href="https://arxiv.org/abs/2503.20698">Read the paper</a> (SIGIR 2025 Demo)</p>
+      </article>
+    </main>
+
+    <footer class="page__footer">
+      <div class="page__footer-inner">
+        <ul class="social-icons">
+          <li><strong>Follow:</strong></li>
+          <li><a href="https://github.com/saronsamuel">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=JoUDSa8AAAAJ">Google Scholar</a></li>
+          <li><a href="https://x.com/itssaronsamuel">Twitter</a></li>
+          <li><a href="https://www.linkedin.com/in/saronsamuel">LinkedIn</a></li>
+        </ul>
+        <div>&copy; 2026 Saron Samuel.</div>
+      </div>
+    </footer>
+  </body>
+</html>
