@@ -40,7 +40,7 @@ h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spaci
 .book{position:relative;height:var(--row);width:var(--w);border:0;padding:0;background:none;cursor:grab;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .spine{position:absolute;left:0;right:1px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 11px;overflow:hidden;box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b;transition:transform .16s}
 .spine b{font-weight:700;line-height:1.05;flex:1;min-height:0;max-width:calc(var(--w) - 9px);overflow:hidden}
-.spine i{font:600 10.5px/1 var(--ui);white-space:nowrap;flex:none;opacity:.92}
+.spine i{font:600 10.5px/1 var(--ui);max-height:88px;text-align:right;flex:none;opacity:.92}
 .f0{font-family:var(--ui)}.f1{font-family:"Young Serif",Georgia,serif}.f2{font-family:"Besley",Rockwell,"Roboto Slab",serif}
 .band .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,inset 0 6px 0 var(--c),inset 0 9px 0 var(--t)}
 .ribbon{position:absolute;z-index:1;left:42%;width:9px;height:26px;background:#e0a526;bottom:calc(var(--pl) + var(--h) - 13px);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
@@ -74,19 +74,16 @@ dialog::backdrop{background:#2a1532b8}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hint{color:var(--soft);font-size:.92rem}
-.lock{min-height:100vh;display:grid;grid-template-rows:1fr auto}
-.lock form{align-self:center;justify-self:center;width:min(430px,calc(100vw - 40px));display:grid;gap:14px;padding:40px 0}
-.lock h1{font-size:clamp(2.6rem,9vw,4.4rem)}
-.lock .row{overflow:hidden;height:var(--row);flex-wrap:nowrap}.lock .book{cursor:default;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:620px){.pull{grid-template-columns:1fr}.cover{min-height:190px}.two{grid-template-columns:1fr}.tools,.tools input{width:100%}.edit p{flex-basis:100%}.row{padding:0 6px}.case{padding:8px}}
 @media(prefers-reduced-motion:reduce){.spine{transition:none}}
+.top .who{color:var(--ink);margin-top:.5em}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<script type="application/json" id="vault">{"preset":{"email":"ssamue21@jhu.edu"}}</script>
+<script type="application/json" id="vault">{"v":"b9192c8faa3b0","data":{"name":"Saron’s library","email":"c3NhbXVlMjFAamh1LmVkdQ==","area":"friends in the Baltimore/DC area","shelves":[{"id":"have","name":"Books I have","kind":"have"},{"id":"want","name":"Books I want","kind":"want"},{"id":"rec","name":"Recommended by friends","kind":"rec"}],"books":[{"id":"b1","shelf":"have","t":"The Problem of Pain","a":"CS Lewis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b2","shelf":"have","t":"On the Psalms","a":"St Basil the Great","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b3","shelf":"have","t":"The Road Back to You","a":"Ian Cron and Suzanna Stabile","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b4","shelf":"have","t":"I Need Answers","a":"Deacon Dawit Mulumeh","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b5","shelf":"have","t":"Timeless Truth in Truthless Times","a":"George Bassilios","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b6","shelf":"have","t":"The Lost Saint","a":"Christine Rogers","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7","shelf":"have","t":"Service and Humility","a":"the Sons of Pope Kyrillos VI (group authorship)","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b9","shelf":"have","t":"On the Apostolic Preaching","a":"St Irenaeus","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b10","shelf":"have","t":"Take this Bread","a":"Sara Miles","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b11","shelf":"have","t":"The Ruthless Elimination of Hurry","a":"John Comer","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b12","shelf":"have","t":"Discernment","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b13","shelf":"have","t":"Remember Thy First Love","a":"Archimandrite Zacharias","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b14","shelf":"have","t":"On Living Simply","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b15","shelf":"have","t":"The Ethiopian Orthodox Tewahedo Church","a":"Ephraim Isaac","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b16","shelf":"have","t":"Thirty Steps to Heaven","a":"Vassilios Papavassiliou","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b17","shelf":"have","t":"Defending the Ancient Faith","a":"Deacon Mihret Melaku","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b18","shelf":"have","t":"On the Providence of God","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b19","shelf":"have","t":"The Everything Mary Book","a":"Jenny Schroedel and Rev John Schroedel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b20","shelf":"have","t":"The Everything Jesus Book","a":"John Kennedy","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b21","shelf":"have","t":"Wider Than Heaven","a":"multi-author anthology","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b22","shelf":"have","t":"Elements","a":"A Priest of the Oriental Church","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b23","shelf":"have","t":"The Crucified Jesus","a":"Fr. Menassa Youhanna","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b24","shelf":"have","t":"The Incenses Letters","a":"Joshua Karras","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b25","shelf":"have","t":"If You Love Me","a":"Matthew the Poor","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b8","shelf":"have","t":"The Holy Spirit and His Work in Us","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false}]}}</script>
 <script id="app">(async()=>{'use strict';
 const root=document.getElementById('root'),live=document.getElementById('live');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -95,78 +92,54 @@ const say=t=>{live.textContent='';setTimeout(()=>live.textContent=t,30)};
 const uid=()=>'b'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('');
 const store={get(k){try{return JSON.parse(localStorage.getItem('library-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('library-'+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem('library-'+k)}catch{}}};
 
-/* The books are encrypted with AES-GCM, using a key made from the password. */
-const b64=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const ITER=600000;
-async function makeKey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITER},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function seal(key,salt,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return{s:b64(salt),i:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))))}}
-async function open(key,box){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(box.i)},key,un(box.d))))}
-
-let vault=JSON.parse(document.getElementById('vault').textContent.trim()||'null'),preset={};
-if(vault&&vault.preset){preset=vault.preset;vault=null}
-const version=vault?vault.i:'new';
-let D,key,salt,pos={},mine=[],editing=false,query='';
+const b64=t=>btoa(unescape(encodeURIComponent(t))),un=t=>{try{return decodeURIComponent(escape(atob(t)))}catch{return''}};
+/* The library lives in this page as plain data. The email address is only scrambled, to keep simple address harvesters away. */
+const vault=JSON.parse(document.getElementById('vault').textContent),version=vault.v;
+let D=vault.data;D.email=un(D.email||'');
+const published=structuredClone(D);
+let pos={},mine=[],editing=false,query='';
 
 const CLOTH=[['#e0a526','#2b1631'],['#c63a28','#fff'],['#1f6b4f','#fff'],['#86b7dc','#2b1631'],['#f1edf4','#2b1631'],['#e795ad','#2b1631'],['#2f3f98','#fff'],['#a9b84a','#2b1631'],['#7c2f5e','#fff']];
 const hash=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822519);return(x^x>>>13)>>>0};
 function look(b){const n=hash(b.t+b.a),c=CLOTH[n%9],len=b.t.length;return{c:c[0],t:c[1],f:(n>>>5)%3,band:(n>>>9)%3===0,w:Math.min(66,34+(n>>>12)%12+(len>16?10:0)+(len>34?8:0)),h:164+(n>>>17)%44}}
 const vars=l=>({'--c':l.c,'--t':l.t,'--w':l.w+'px','--h':l.h+'px'});
 const PART=/^(le|la|de|del|della|der|den|van|von|du|da|di|dos|wa|el|al|bin|ibn|st\.?)$/i;
-function surname(a){let w=a.split(/,| and | & |;/)[0].trim().split(/\s+/);if(w.length>1&&/^(jr|sr|ii|iii)\.?$/i.test(w.at(-1)))w.pop();let i=w.length-1;while(i>1&&PART.test(w[i-1]))i--;return w.slice(i).join(' ')}
+function surname(a){
+  a=a.replace(/\(.*?\)/g,'').split(/,| and | & |;/)[0].trim();
+  if(/\s(the|of)\s/i.test(a))return a.replace(/^((st|fr|the|an?)\.?\s+)+/i,'');
+  const w=a.split(/\s+/);if(w.length>1&&/^(jr|sr|[ivx]+)\.?$/i.test(w.at(-1)))w.pop();
+  let i=w.length-1;while(i>1&&PART.test(w[i-1]))i--;return w.slice(i).join(' ')}
 const shelfOf=id=>D.shelves.find(s=>s.id===id);
 const find=id=>D.books.find(b=>b.id===id)||mine.find(b=>b.id===id);
 
-/* ---------- lock ---------- */
-function lock(){
-  const setup=!vault,draft=setup&&store.get('draft'),fresh=setup&&!draft;
-  const err=h('p',{class:'err',role:'alert'});
-  const pw=h('input',{type:'password',required:true,autocomplete:fresh?'new-password':'current-password',minlength:fresh?5:null});
-  const pw2=fresh&&h('input',{type:'password',required:true,autocomplete:'new-password'});
-  const go=h('button',{class:'btn'},fresh?'Set password':'Open the library');
-  const form=h('form',{onsubmit:async e=>{e.preventDefault();err.textContent='';
-    if(!(globalThis.crypto&&crypto.subtle)){err.textContent='This page needs a secure address. Open it with https://.';return}
-    if(fresh&&pw.value!==pw2.value){err.textContent='The two passwords don’t match.';return}
-    go.disabled=true;go.textContent='Opening…';
-    try{
-      const box=vault||draft;
-      salt=box?un(box.s):crypto.getRandomValues(new Uint8Array(16));
-      key=await makeKey(pw.value,salt);
-      D=box?await open(key,box):examples();if(!vault&&!D.email)D.email=preset.email||'';
-    }catch{err.textContent=draft?'That isn’t the password you set earlier in this browser. Try again, or choose Start over below.':'That password didn’t work. Check it and try again.';go.disabled=false;go.textContent='Open the library';pw.select();return}
-    await enter();
-  }},h('h1',{},'Saron’s library'),
-    h('p',{},fresh?'Choose the password your friends will use. Pick a few unrelated words: it is what protects the page. It can’t be recovered if you forget it.':draft?'You already set a password in this browser. Enter that one, or start over to choose a new one.':'Enter the password Saron gave you.'),
-    h('label',{},'Password',pw),pw2&&h('label',{},'Same password again',pw2),h('div',{},go),err,
-    draft&&h('button',{type:'button',class:'link',onclick:()=>{if(form.dataset.sure){store.del('draft');lock()}else{form.dataset.sure=1;err.textContent='This erases the books you’ve added in this browser. Press again to start over.'}}},'Start over'));
-  const blanks=Array.from({length:44},(_,i)=>{const b={t:'blank'+i*7,a:''},l=look(b);return h('div',{class:'book'+(l.band?' band':''),style:vars(l)},h('span',{class:'spine'}))});
-  root.replaceChildren(h('main',{class:'lock'},form,h('div',{class:'row','aria-hidden':'true'},blanks)));
-  pw.focus();
+const wantsEdit=()=>/[#&]edit\b/.test(location.hash);
+function start(){
+  editing=wantsEdit();D=structuredClone(published);mine=[];pos={};
+  if(editing){const d=store.get('draft2');if(d&&d.v===version)D=d.data}
+  else{const v=store.get('visit2');if(v){mine=v.mine||[];pos=v.pos||{}}}
+  tidy();draw();
 }
-async function enter(){
-  editing=!vault||location.hash==='#edit';
-  await loadMode();draw();
-}
-let published;
-async function loadMode(){
-  if(vault&&!published)published=structuredClone(D);
-  if(vault){D=structuredClone(published);
-    if(editing){const d=store.get('draft');if(d&&d.v===version)try{D=await open(key,d)}catch{}}}
-  mine=[];pos={};
-  if(!editing){const v=store.get('visit');if(v)try{const o=await open(key,v);mine=o.mine||[];pos=o.pos||{}}catch{}}
-  tidy();
+/* Earlier versions of this page kept drafts encrypted. This brings one into the current library. */
+async function oldDraft(){
+  const box=store.get('draft'),bytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const tryOpen=async pw=>{const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(box.s),iterations:600000},m,{name:'AES-GCM',length:256},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(box.i)},k,bytes(box.d))))};
+  const take=o=>{const books=o.books.filter(b=>!b.ex),have=new Set(books.map(b=>b.t.toLowerCase())),ids=new Set(o.shelves.map(s=>s.id));
+    for(const b of D.books)if(!have.has(b.t.toLowerCase()))books.push({...b,shelf:ids.has(b.shelf)?b.shelf:o.shelves[0].id});
+    D={name:o.name,email:o.email||D.email,area:o.area??D.area,shelves:o.shelves,books};pos={};store.del('draft');store.del('keys');tidy();save();draw();say('Earlier changes added.')};
+  for(const k of store.get('keys')||[])try{return take(await tryOpen(k))}catch{}
+  const p=h('input',{type:'password',required:true}),err=h('p',{class:'err',role:'alert'});
+  const d=modal('Earlier changes',h('form',{class:'form',onsubmit:async e=>{e.preventDefault();try{const o=await tryOpen(p.value);d.close();take(o)}catch{err.textContent='That isn’t the password you set for the earlier version.'}}},h('h2',{},'Bring in your earlier changes'),h('p',{},'Enter the password you set in the earlier version. You only need it this once.'),field('Password',p),err,h('div',{class:'acts'},h('button',{class:'btn'},'Bring them in'),h('button',{type:'button',class:'btn quiet',onclick:()=>{store.del('draft');d.close();draw()}},'Discard them'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
 }
 /* Keep saved positions in step with the books that exist now. */
 function tidy(){
   const seen=new Set(),out={};
-  for(const s of D.shelves)out[s.id]=(pos[s.id]||[]).filter(id=>find(id)&&!seen.has(id)&&seen.add(id));
+  for(const s of D.shelves)out[s.id]=(pos[s.id]||[]).filter(id=>find(id)&&(editing||find(id).shelf===s.id)&&!seen.has(id)&&seen.add(id));
   for(const b of [...D.books,...mine])if(!seen.has(b.id))(out[b.shelf]||out[D.shelves[0].id]).push(b.id);
   pos=out;
 }
-let saving=Promise.resolve();
 function save(){
   if(editing){const by=new Map(D.books.map(b=>[b.id,b])),list=[];for(const s of D.shelves)for(const id of pos[s.id]){const b=by.get(id);if(b){b.shelf=s.id;list.push(b)}}D.books=list}
-  const snap=editing?structuredClone(D):{pos:structuredClone(pos),mine:structuredClone(mine)},k=editing?'draft':'visit';
-  saving=saving.then(async()=>{const box=await seal(key,salt,snap);box.v=version;if(!store.set(k,box)&&editing)say('This browser can’t save drafts. Download the page before you close it.')});
+  if(!store.set(editing?'draft2':'visit2',editing?{v:version,data:D}:{pos,mine})&&editing)say('This browser can’t save drafts. Download the page before you close it.');
   const r=document.getElementById('reset');if(r)r.hidden=!moved();
 }
 const moved=()=>D.shelves.some(s=>pos[s.id].filter(id=>!mine.some(m=>m.id===id)).join()!==D.books.filter(b=>b.shelf===s.id).map(b=>b.id).join());
@@ -184,16 +157,15 @@ function draw(){
   document.body.classList.toggle('editing',editing);
   const search=h('input',{type:'search',placeholder:'Find a book','aria-label':'Find a book',value:query,oninput:e=>{query=e.target.value.trim().toLowerCase();for(const el of root.querySelectorAll('.book'))el.classList.toggle('dim',!hit(find(el.dataset.id)))}});
   root.replaceChildren(h('main',{class:'wrap'},
-    h('div',{class:'top'},h('div',{},h('h1',{},D.name),h('p',{},editing?'Drag books to arrange them. Open one to change its details.':'Pick books up, move them around, and open one to borrow it. '+'Your rearranging stays in your own browser.')),
+    h('div',{class:'top'},h('div',{},h('h1',{},D.name),h('p',{},editing?'Drag books to arrange them. Open one to change its details.':'Pick books up, shuffle them along their shelf, and open one to borrow it. '+'Your rearranging stays in your own browser.'),!editing&&D.area&&h('p',{class:'who'},h('strong',{},`Borrowing is for ${D.area} only.`),' Anyone can recommend a book, no matter how far away.')),
       h('div',{class:'tools'},search,!editing&&h('button',{class:'btn',onclick:recommend},'Recommend a book'))),
     h('div',{class:'case'},D.shelves.map(s=>h('section',{'aria-label':s.name},
       h('header',{},h('h2',{},s.name),editing&&h('button',{onclick:()=>shelfForm(s)},'Edit shelf')),
       h('div',{class:'row','data-shelf':s.id},pos[s.id].map(id=>spine(find(id))))))),
-    h('div',{class:'foot'},h('span',{},'On a keyboard: space picks a book up, arrows move it, space puts it down.'),!editing&&h('button',{class:'link',id:'reset',hidden:!moved(),onclick:()=>{pos={};tidy();save();draw();say('Books put back.')}},'Put everything back'))),
+    h('div',{class:'foot'},h('span',{},'On a keyboard: space picks a book up, arrows move it, space puts it down.'),!editing&&h('button',{class:'link',id:'reset',hidden:!moved(),onclick:()=>{pos={};tidy();save();draw();say('Books put back.')}},'Put everything back'),!editing&&location.protocol==='file:'&&h('button',{class:'link',onclick:()=>{location.hash='edit'}},'Edit library'))),
     editing?h('div',{class:'edit'},h('p',{},h('strong',{},'You’re editing. '),'Changes stay in this browser until you download the page and upload it to your site.'),
       h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
-      D.books.some(b=>b.ex)&&h('button',{class:'btn quiet',onclick:()=>{D.books=D.books.filter(b=>!b.ex);tidy();save();draw()}},'Remove examples'),
-      h('button',{class:'btn quiet',onclick:settings},'Settings'),h('button',{class:'btn',onclick:download},'Download page')):'');
+      h('button',{class:'btn quiet',onclick:settings},'Settings'),store.get('draft')?.d&&h('button',{class:'btn quiet',onclick:oldDraft},'Bring in earlier changes'),h('button',{class:'btn quiet',onclick:()=>{location.hash=''}},'See it as a visitor'),h('button',{class:'btn',onclick:download},'Download page')):'');
   fit();
 }
 document.fonts&&document.fonts.addEventListener('loadingdone',fit);
@@ -231,7 +203,7 @@ function tick(){
   aim();g.raf=requestAnimationFrame(tick);
 }
 function aim(){
-  let row,best=1e9;for(const r of root.querySelectorAll('.case .row')){const q=r.getBoundingClientRect(),d=g.y<q.top?q.top-g.y:g.y>q.bottom?g.y-q.bottom:0;if(d<best){best=d;row=r}}
+  let row=g.home[0],best=1e9;if(editing)for(const r of root.querySelectorAll('.case .row')){const q=r.getBoundingClientRect(),d=g.y<q.top?q.top-g.y:g.y>q.bottom?g.y-q.bottom:0;if(d<best){best=d;row=r}}
   for(const r of root.querySelectorAll('.row.over'))if(r!==row)r.classList.remove('over');row.classList.add('over');
   const q=row.getBoundingClientRect(),x=g.x-q.left,y=Math.max(0,Math.min(q.height-1,g.y-q.top));
   let before=null;
@@ -266,7 +238,7 @@ root.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&held){const k=held;held=null;el.classList.remove('held');place(el,...k.home);el.focus();say('Put back.');return}
   if(!/^Arrow/.test(e.key))return;e.preventDefault();
   const row=el.parentNode,step={ArrowUp:-1,ArrowDown:1}[e.key];
-  if(step){const to=rows[rows.indexOf(row)+step];if(!to)return;const t=books(to)[Math.min(books(row).indexOf(el),books(to).length-1)]||null;if(held)place(el,to,t);else return t&&t.focus()}
+  if(step){const to=rows[rows.indexOf(row)+step];if(!to)return;if(held&&!editing)return say('Books stay on their own shelf.');const t=books(to)[Math.min(books(row).indexOf(el),books(to).length-1)]||null;if(held)place(el,to,t);else return t&&t.focus()}
   else{const next=e.key==='ArrowRight'?el.nextElementSibling:el.previousElementSibling;if(!next)return;if(!held)return next.focus();place(el,row,e.key==='ArrowRight'?next.nextElementSibling:next)}
   el.focus();say(where());
 });
@@ -282,12 +254,9 @@ function show(b){
   if(editing)return bookForm(b);
   const l=look(b),own=shelfOf(b.shelf)?.kind==='have',sent=mine.includes(b),facts=[];
   if(b.status)facts.push(['Status',b.status==='Reading'?'Reading now':b.status]);if(b.g)facts.push(['Genre',b.g]);if(b.rating)facts.push(['Rating',`${b.rating} out of 5`]);if(b.by)facts.push(['Recommended by',b.by]);
-  const cur=D.shelves.find(s=>pos[s.id].includes(b.id));
-  const move=pick(D.shelves.map(s=>[s.id,s.name]),cur.id);move.onchange=()=>{for(const s of D.shelves)pos[s.id]=pos[s.id].filter(i=>i!==b.id);pos[move.value].push(b.id);save();draw();say('Moved to '+shelfOf(move.value).name)};
   const d=modal(b.t,h('div',{class:'pull'},h('div',{class:`cover f${l.f}${b.t.length>42?' long':''}`,style:vars(l)},h('strong',{},b.t),h('span',{},b.a)),
     h('div',{class:'info'},h('h2',{},b.t),b.a&&h('p',{},b.a),facts.length?h('dl',{},facts.map(f=>[h('dt',{},f[0]),h('dd',{},f[1])])):null,b.note&&h('p',{class:'note'},b.note),
       sent&&h('p',{class:'hint'},'You recommended this. Only you see it here until Saron adds it.'),b.lent&&h('p',{},'Someone has this one right now. You can still ask for it next.'),
-      field('Move to shelf',move),
       h('div',{class:'acts'},!sent&&h('button',{class:'btn',onclick:()=>{d.close();request(b,own)}},own?(b.lent?'Ask for it next':'Ask to borrow'):'Offer to lend it'),
         sent&&h('button',{class:'btn quiet',onclick:()=>{mine=mine.filter(m=>m!==b);tidy();save();d.close();draw()}},'Take it off the shelf'),h('button',{class:'btn quiet',onclick:()=>d.close()},'Put it back')))));
 }
@@ -304,14 +273,14 @@ function sender(title,intro,fields,name,compose,after){
     go.disabled=true;go.textContent='Sending…';out.replaceChildren();
     if(await post(m,name.value.trim(),reply.value.trim())){after&&after();form.replaceChildren(h('h2',{},'Sent to Saron'),h('p',{},reply.value.trim()?'Saron can reply to '+reply.value.trim()+'.':'Saron will see your name with the message.'),h('div',{class:'acts'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Done')));say('Sent to Saron')}
     else{go.disabled=false;go.textContent='Try again';
-      out.replaceChildren(h('p',{class:'err'},'This didn’t send. Try again, or send it yourself:'),h('div',{class:'acts'},h('a',{class:'btn quiet',href:`mailto:${encodeURIComponent(D.email).replace('%40','@')}?subject=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b)}`},'Open my email app'),h('button',{type:'button',class:'btn quiet',onclick:()=>copy(m)},'Copy the message')))}
+      out.replaceChildren(h('p',{class:'err'},'This didn’t send. Try again, or send it yourself:'),h('div',{class:'acts'},D.email.includes('@')&&h('a',{class:'btn quiet',href:`mailto:${encodeURIComponent(D.email).replace('%40','@')}?subject=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b)}`},'Open my email app'),h('button',{type:'button',class:'btn quiet',onclick:()=>copy(m)},'Copy the message')))}
   }},h('h2',{},title),h('p',{},intro),fields,D.email&&field('Your email, so Saron can reply (optional)',reply),h('div',{class:'acts'},go,close),h('p',{class:'err'}),out);
   const d=modal(title,form);
   async function copy(m){try{await navigator.clipboard.writeText(m.b);out.replaceChildren(h('p',{},'Copied. Now paste it in a message to Saron.'))}catch{const t=h('textarea',{readonly:true,'aria-label':'Message'});t.value=m.b;out.replaceChildren('Copy this and send it to Saron:',t);t.select()}}
 }
 function request(b,own){
   const name=h('input',{required:true,autocomplete:'name'}),msg=h('textarea',{});
-  sender(own?`Borrow ${b.t}`:`Lend Saron ${b.t}`,D.email?'This goes straight to Saron’s inbox.':'Copy this request and send it to Saron.',[field('Your name',name),field('Anything to add? (optional)',msg)],name,
+  sender(own?`Borrow ${b.t}`:`Lend Saron ${b.t}`,(own&&D.area?`Borrowing is for ${D.area} only. `:'')+(D.email?'This goes straight to Saron’s inbox.':'Copy this request and send it to Saron.'),[field('Your name',name),field('Anything to add? (optional)',msg)],name,
     ()=>({s:own?`Can I borrow ${b.t}?`:`I can lend you ${b.t}`,b:`Hi Saron,\n\n${own?`Could I borrow ${b.t}${b.a?' by '+b.a:''}${b.lent?' when it’s back':''}?`:`I have ${b.t}${b.a?' by '+b.a:''} and can lend it to you.`}${msg.value.trim()?'\n\n'+msg.value.trim():''}\n\n${name.value.trim()}`}));
 }
 function recommend(){
@@ -336,7 +305,9 @@ function parseList(text){
   let lines=text.split(/\r?\n/).filter(x=>x.trim()),cols=['title','author','status','genre','lent to','rating','notes'];
   if(!lines.length)return[];
   const first=lines[0].split('\t').map(x=>x.trim().toLowerCase());if(first[0]==='title'){cols=first;lines.shift()}
+  const comma=lines.filter(l=>l.includes(',')).length>lines.filter(l=>/ by /i.test(l)).length;
   return lines.map(l=>{
+    if(comma&&!l.includes('\t')&&l.includes(',')){const i=l.lastIndexOf(',');return{t:l.slice(0,i).trim(),a:l.slice(i+1).trim()}}
     if(!l.includes('\t')){const i=l.toLowerCase().lastIndexOf(' by ');return i>0?{t:l.slice(0,i).trim(),a:l.slice(i+4).trim()}:{t:l.trim(),a:''}}
     const v={};l.split('\t').forEach((x,i)=>v[cols[i]]=x.trim());
     const stars=(v.rating||'').match(/★/g);
@@ -344,31 +315,21 @@ function parseList(text){
 }
 function pasteForm(){
   const x=h('textarea',{required:true,style:{'min-height':'11em'},placeholder:'Beloved by Toni Morrison'}),s=pick(D.shelves.map(s=>[s.id,s.name]),D.shelves[0].id);
-  const d=modal('Paste a list',h('form',{class:'form',onsubmit:e=>{e.preventDefault();const l=parseList(x.value);for(const b of l)D.books.push({id:uid(),shelf:s.value,...b});tidy();save();d.close();draw();say(l.length+' books added.')}},h('h2',{},'Paste a list'),h('p',{},'Copy rows from your spreadsheet, including the header row, or type one book per line as “Title by Author”.'),field('Books',x),field('Put them on',s),h('div',{class:'acts'},h('button',{class:'btn'},'Add books'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
+  const d=modal('Paste a list',h('form',{class:'form',onsubmit:e=>{e.preventDefault();const l=parseList(x.value);for(const b of l)D.books.push({id:uid(),shelf:s.value,...b});tidy();save();d.close();draw();say(l.length+' books added.')}},h('h2',{},'Paste a list'),h('p',{},'Copy rows from your spreadsheet, including the header row, or type one book per line, like “Beloved by Toni Morrison” or “Beloved, Toni Morrison”.'),field('Books',x),field('Put them on',s),h('div',{class:'acts'},h('button',{class:'btn'},'Add books'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
 }
 function settings(){
-  const n=h('input',{required:true,value:D.name}),m=h('input',{type:'email',value:D.email}),p=h('input',{type:'password',minlength:5,autocomplete:'new-password'}),p2=h('input',{type:'password',autocomplete:'new-password'}),err=h('p',{class:'err',role:'alert'});
-  const d=modal('Settings',h('form',{class:'form',onsubmit:async e=>{e.preventDefault();if(p.value!==p2.value){err.textContent='The two passwords don’t match.';return}
-    if(p.value)next={salt:crypto.getRandomValues(new Uint8Array(16)),pw:p.value};D.name=n.value.trim();D.email=m.value.trim();save();d.close();draw();if(next)say('The new password starts with the next page you download.')}},
-    h('h2',{},'Settings'),field('Name at the top',n),field('Email for requests',m),h('p',{class:'hint'},'Only people with the password can see this address. Leave it empty and friends copy the message instead.'),h('div',{class:'two'},field('New password (optional)',p),field('New password again',p2)),h('p',{class:'hint'},'A new password takes effect in the next page you download.'),h('div',{class:'acts'},h('button',{class:'btn'},'Save settings'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel')),err));
+  const n=h('input',{required:true,value:D.name}),m=h('input',{value:D.email,autocomplete:'email'}),w=h('input',{value:D.area||''});
+  const d=modal('Settings',h('form',{class:'form',onsubmit:e=>{e.preventDefault();D.name=n.value.trim();D.email=m.value.trim();D.area=w.value.trim().replace(/\.$/,'');save();d.close();draw()}},
+    h('h2',{},'Settings'),field('Name at the top',n),field('Where requests are sent',m),h('p',{class:'hint'},'Your email address, or the random code FormSubmit gives you to keep your address off the page. Leave it empty and visitors copy the message instead.'),
+    field('Who can borrow',w),h('p',{class:'hint'},'Shown as “Borrowing is for … only.” Leave it empty to hide it.'),h('div',{class:'acts'},h('button',{class:'btn'},'Save settings'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
 }
-let next=null;
-async function download(){
-  let k=key,s=salt;if(next){s=next.salt;k=await makeKey(next.pw,s)}
-  const box=await seal(k,s,D);
-  const html=PAGE(document.getElementById('css').textContent,document.getElementById('app').textContent,JSON.stringify(box));
+function download(){
+  const out={v:uid(),data:{...D,email:b64(D.email)}};
+  const html=PAGE(document.getElementById('css').textContent,document.getElementById('app').textContent,JSON.stringify(out).replace(/</g,'\\u003c'));
   const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));h('a',{href:u,download:'library.html'}).click();setTimeout(()=>URL.revokeObjectURL(u),20000);
-  const d=modal('Page downloaded',h('div',{class:'form'},h('h2',{},'library.html is in your downloads'),h('p',{},'Upload it to your website in place of the old one. Your books are encrypted inside it, so nobody can read them without the password.'),!D.email&&h('p',{},'No email is set for requests, so friends will be asked to copy their message. You can add one in Settings.'),h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>d.close()},'Done'))));
+  const d=modal('Page downloaded',h('div',{class:'form'},h('h2',{},'library.html is in your downloads'),h('p',{},'Upload it to your website in place of the old one. Everyone who visits will see these books and your notes about them.'),h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>d.close()},'Done'))));
 }
-addEventListener('hashchange',async()=>{if(!D||!vault)return;await saving;editing=location.hash==='#edit';await loadMode();draw()});
-
-function examples(){
-  const B=(shelf,t,a,o={})=>({id:uid(),shelf,t,a,status:'',rating:0,g:'',by:'',note:'',lent:false,ex:true,...o});
-  return{name:'Saron’s library',email:'',shelves:[{id:'have',name:'Books I have',kind:'have'},{id:'want',name:'Books I want',kind:'want'},{id:'rec',name:'Recommended by friends',kind:'rec'}],books:[
-    B('have','Beloved','Toni Morrison',{status:'Read',rating:5,g:'Fiction'}),B('have','Things Fall Apart','Chinua Achebe',{status:'Read'}),B('have','Middlemarch','George Eliot',{status:'Reading',note:'This is an example. Your own note about a book goes here.'}),B('have','The Left Hand of Darkness','Ursula K. Le Guin',{lent:true}),B('have','Invisible Cities','Italo Calvino'),B('have','Cutting for Stone','Abraham Verghese'),B('have','Kindred','Octavia E. Butler'),B('have','The Shadow King','Maaza Mengiste'),B('have','Gödel, Escher, Bach','Douglas Hofstadter'),B('have','One Hundred Years of Solitude','Gabriel García Márquez'),B('have','Persuasion','Jane Austen'),B('have','The Remains of the Day','Kazuo Ishiguro'),B('have','Frankenstein','Mary Shelley'),B('have','Pachinko','Min Jin Lee'),
-    B('want','The Name of the Rose','Umberto Eco'),B('want','Piranesi','Susanna Clarke'),B('want','The Beautiful Things That Heaven Bears','Dinaw Mengestu'),B('want','Wolf Hall','Hilary Mantel'),
-    B('rec','The Dispossessed','Ursula K. Le Guin',{by:'A friend'}),B('rec','Circe','Madeline Miller',{by:'A friend'})]};
-}
+addEventListener('hashchange',()=>{start();scrollTo(0,0)});
 const PAGE=(css,js,v)=>`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -391,7 +352,7 @@ const PAGE=(css,js,v)=>`<!DOCTYPE html>
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('form button:not([type=button])');if(!b||b.disabled)return;e.preventDefault();const f=b.closest('form'),bad=f.querySelector(':invalid');
   if(bad){const m=f.querySelector('.err');if(m)m.textContent=bad.validationMessage;f.reportValidity();return}
   f.dispatchEvent(new Event('submit',{cancelable:true}))});
-lock();
+start();
 })();
 </script>
 </body>
