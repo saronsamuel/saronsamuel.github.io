@@ -1,66 +1,22 @@
 :root {
-  --text: #494e52;
-  --heading: #313638;
-  --muted: #6c7380;
-  --faint: #9aa3b5;
-  --link: #598be7;
-  --bg: #fff;
-  --rule: #e8ebf3;
-  --masthead-rule: #f2f3f3;
-  --footer-bg: #f2f3f3;
-  --footer-rule: #bdc1c4;
-  --footer-text: #7a8288;
-  --card-bg: linear-gradient(135deg, #fcfdff 0%, #f3f7ff 100%);
-  --card-border: #dfe7f8;
-  --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-  --pill-text: #8a4800;
-  --pill-bg: #fff2cd;
-  --pill-border: #ffd487;
-  --heading-line: rgba(89, 139, 231, 0.35);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --text: #c9ced6;
-    --heading: #eef0f3;
-    --muted: #9aa1ad;
-    --faint: #737b89;
-    --link: #82a9f0;
-    --bg: #15171a;
-    --rule: #2a2e35;
-    --masthead-rule: #24272c;
-    --footer-bg: #1c1f23;
-    --footer-rule: #2f333a;
-    --footer-text: #8b929c;
-    --card-bg: linear-gradient(135deg, #1c2029 0%, #1a1f2b 100%);
-    --card-border: #2c3445;
-    --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
-    --pill-text: #ffcf86;
-    --pill-bg: #3a2c12;
-    --pill-border: #6b4f1d;
-    --heading-line: rgba(130, 169, 240, 0.4);
-  }
-}
-
-:root[data-theme="dark"] {
-  --text: #c9ced6;
-  --heading: #eef0f3;
-  --muted: #9aa1ad;
-  --faint: #737b89;
-  --link: #82a9f0;
-  --bg: #15171a;
-  --rule: #2a2e35;
-  --masthead-rule: #24272c;
-  --footer-bg: #1c1f23;
-  --footer-rule: #2f333a;
-  --footer-text: #8b929c;
-  --card-bg: linear-gradient(135deg, #1c2029 0%, #1a1f2b 100%);
-  --card-border: #2c3445;
-  --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
-  --pill-text: #ffcf86;
-  --pill-bg: #3a2c12;
-  --pill-border: #6b4f1d;
-  --heading-line: rgba(130, 169, 240, 0.4);
+  --text: #4a3f35;
+  --heading: #2e241c;
+  --muted: #7a6a5a;
+  --faint: #a8988a;
+  --link: #8a5a2b;
+  --bg: #f7f1e6;
+  --rule: #e6dccb;
+  --masthead-rule: #e9dfcd;
+  --footer-bg: #efe6d6;
+  --footer-rule: #cdbfa8;
+  --footer-text: #85745f;
+  --card-bg: linear-gradient(135deg, #fbf7ef 0%, #f2e9da 100%);
+  --card-border: #e3d6c0;
+  --card-shadow: 0 8px 18px rgba(60, 40, 20, 0.07);
+  --pill-text: #7a4a1c;
+  --pill-bg: #f3e3c7;
+  --pill-border: #dcc09a;
+  --heading-line: rgba(138, 90, 43, 0.35);
 }
 
 *,
