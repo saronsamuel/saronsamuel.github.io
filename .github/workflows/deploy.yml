@@ -16,7 +16,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html projects assets CNAME .nojekyll _site/
+          cp -r index.html library.html projects assets CNAME .nojekyll _site/
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:

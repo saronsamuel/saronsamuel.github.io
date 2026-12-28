@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Saron’s library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&display=swap">
+<style id="css">:root{--wall:#cfd4ea;--ink:#2b1631;--soft:#5f4a68;--case:#4a2a55;--in:#2a1532;--plank:#6b4279;--bone:#f4f1f7;--hot:#c63a28;--row:240px;--pl:16px;--ui:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.5 var(--ui);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn{border:0;background:var(--ink);color:var(--bone);padding:.6em 1.05em;border-radius:3px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--case)}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.quiet:hover{background:#ffffff55}
+label{display:block;font-weight:600;font-size:.94rem}
+label input,label select,label textarea{display:block;width:100%;margin-top:.25rem;font-weight:400;font-size:1rem}
+input,select,textarea{background:#fff;border:2px solid #8b7a93;border-radius:3px;padding:.5em .6em}
+textarea{min-height:5.5em;resize:vertical}
+.check{display:flex;gap:.5em;align-items:center}.check input{width:1.15em;height:1.15em;margin:0}
+.err{color:#a32113;font-weight:600;min-height:1.5em}
+.wrap{max-width:1180px;margin:auto;padding:clamp(20px,4vw,52px) clamp(12px,3vw,40px) 120px}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin-bottom:26px}
+.top>div:first-child{flex:1 1 340px}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spacing:-.035em}
+.top p{margin-top:.8em;max-width:52ch;color:#46304f}
+.tools{display:flex;gap:10px;flex-wrap:wrap}.tools input{width:200px}
+.case{background:var(--case);padding:14px;border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 2px #371c40}
+.case section+section{margin-top:14px}
+.case header{display:flex;align-items:center;gap:12px;padding:2px 4px 9px;color:var(--bone)}
+.case h2{font-size:1.16rem;font-weight:650}
+.case header button{background:none;border:0;color:#dccbe4;text-decoration:underline;cursor:pointer;padding:4px}
+.row{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;min-height:var(--row);padding:0 14px;background:repeating-linear-gradient(to bottom,var(--in) 0 calc(var(--row) - var(--pl)),var(--plank) calc(var(--row) - var(--pl)) calc(var(--row) - 3px),#371c40 calc(var(--row) - 3px) var(--row))}
+.row:empty::after{content:"Nothing on this shelf yet.";color:#c9b6d2;position:absolute;left:18px;bottom:28px}
+.row.over{box-shadow:inset 0 0 0 3px #e0a526}
+.book{position:relative;height:var(--row);width:var(--w);border:0;padding:0;background:none;cursor:grab;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.spine{position:absolute;left:0;right:1px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 11px;overflow:hidden;box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b;transition:transform .16s}
+.spine b{font-weight:700;line-height:1.05;flex:1;min-height:0;max-width:calc(var(--w) - 9px);overflow:hidden}
+.spine i{font:600 10.5px/1 var(--ui);white-space:nowrap;flex:none;opacity:.92}
+.f0{font-family:var(--ui)}.f1{font-family:"Young Serif",Georgia,serif}.f2{font-family:"Besley",Rockwell,"Roboto Slab",serif}
+.band .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,inset 0 6px 0 var(--c),inset 0 9px 0 var(--t)}
+.ribbon{position:absolute;z-index:1;left:42%;width:9px;height:26px;background:#e0a526;bottom:calc(var(--pl) + var(--h) - 13px);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.book:focus-visible .spine{transform:translateY(-8px)}
+@media(hover:hover){.book:hover .spine{transform:translateY(-8px)}}
+.book:focus-visible{outline:0}.book:focus-visible .spine{outline:3px solid #ffd257;outline-offset:1px}
+.lent .spine{background:none;color:#d9c8e1;box-shadow:none;border:2px dashed #8e6a9b}
+.dim{opacity:.16}
+.gap>*{visibility:hidden}
+.gap::after{content:"";position:absolute;left:2px;right:3px;bottom:var(--pl);height:var(--h);background:#ffffff14;border-radius:3px}
+.held .spine{transform:translateY(-14px)!important;outline:3px solid #e0a526!important}
+.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;cursor:grabbing;margin:0}
+.ghost .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,12px 16px 14px #1a0a2077}
+.ghost .spine,.ghost:hover .spine{transform:none;transition:none}
+body.drag,body.drag *{cursor:grabbing!important}
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px;color:#46304f}
+.link{border:0;background:none;text-decoration:underline;cursor:pointer;font-weight:600;padding:4px 0}
+.edit{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bone);border-top:3px solid var(--ink);padding:10px clamp(12px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.edit p{flex:1 1 260px;font-size:.92rem;line-height:1.35}
+.edit .btn{padding:.45em .8em}
+body.editing .wrap{padding-bottom:240px}
+dialog{border:0;padding:0;border-radius:4px;background:var(--bone);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 24px 70px #1a0a2088}
+dialog::backdrop{background:#2a1532b8}
+.pull{display:grid;grid-template-columns:250px 1fr}
+.cover{background:var(--c);color:var(--t);padding:34px 22px 22px 34px;min-height:370px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 12px 0 0 #00000026,inset 14px 0 0 #ffffff26;overflow-wrap:anywhere}
+.cover strong{font-size:1.85rem;line-height:1.08;font-weight:700}.cover.long strong{font-size:1.3rem}.cover span{font:600 1rem/1.3 var(--ui)}
+.info,.form{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.info h2,.form h2{font-size:1.55rem;line-height:1.15;font-weight:750;letter-spacing:-.015em}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}.info dt{color:var(--soft)}.info dd{margin:0;font-weight:600}
+.note{white-space:pre-wrap;max-width:60ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{color:var(--soft);font-size:.92rem}
+.lock{min-height:100vh;display:grid;grid-template-rows:1fr auto}
+.lock form{align-self:center;justify-self:center;width:min(430px,calc(100vw - 40px));display:grid;gap:14px;padding:40px 0}
+.lock h1{font-size:clamp(2.6rem,9vw,4.4rem)}
+.lock .row{overflow:hidden;height:var(--row);flex-wrap:nowrap}.lock .book{cursor:default;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:620px){.pull{grid-template-columns:1fr}.cover{min-height:190px}.two{grid-template-columns:1fr}.tools,.tools input{width:100%}.edit p{flex-basis:100%}.row{padding:0 6px}.case{padding:8px}}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="application/json" id="vault">{"preset":{"email":"ssamue21@jhu.edu"}}</script>
+<script id="app">(async()=>{'use strict';
+const root=document.getElementById('root'),live=document.getElementById('live');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const h=(tag,p={},...kids)=>{const e=document.createElement(tag);for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='style')for(const s in v)e.style.setProperty(s,v[s]);else if(k==='value')e.value=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat(9).filter(x=>x!=null&&x!==false));return e};
+const say=t=>{live.textContent='';setTimeout(()=>live.textContent=t,30)};
+const uid=()=>'b'+Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('');
+const store={get(k){try{return JSON.parse(localStorage.getItem('library-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('library-'+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem('library-'+k)}catch{}}};
+
+/* The books are encrypted with AES-GCM, using a key made from the password. */
+const b64=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ITER=600000;
+async function makeKey(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITER},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,salt,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return{s:b64(salt),i:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))))}}
+async function open(key,box){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(box.i)},key,un(box.d))))}
+
+let vault=JSON.parse(document.getElementById('vault').textContent.trim()||'null'),preset={};
+if(vault&&vault.preset){preset=vault.preset;vault=null}
+const version=vault?vault.i:'new';
+let D,key,salt,pos={},mine=[],editing=false,query='';
+
+const CLOTH=[['#e0a526','#2b1631'],['#c63a28','#fff'],['#1f6b4f','#fff'],['#86b7dc','#2b1631'],['#f1edf4','#2b1631'],['#e795ad','#2b1631'],['#2f3f98','#fff'],['#a9b84a','#2b1631'],['#7c2f5e','#fff']];
+const hash=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822519);return(x^x>>>13)>>>0};
+function look(b){const n=hash(b.t+b.a),c=CLOTH[n%9],len=b.t.length;return{c:c[0],t:c[1],f:(n>>>5)%3,band:(n>>>9)%3===0,w:Math.min(66,34+(n>>>12)%12+(len>16?10:0)+(len>34?8:0)),h:164+(n>>>17)%44}}
+const vars=l=>({'--c':l.c,'--t':l.t,'--w':l.w+'px','--h':l.h+'px'});
+const PART=/^(le|la|de|del|della|der|den|van|von|du|da|di|dos|wa|el|al|bin|ibn|st\.?)$/i;
+function surname(a){let w=a.split(/,| and | & |;/)[0].trim().split(/\s+/);if(w.length>1&&/^(jr|sr|ii|iii)\.?$/i.test(w.at(-1)))w.pop();let i=w.length-1;while(i>1&&PART.test(w[i-1]))i--;return w.slice(i).join(' ')}
+const shelfOf=id=>D.shelves.find(s=>s.id===id);
+const find=id=>D.books.find(b=>b.id===id)||mine.find(b=>b.id===id);
+
+/* ---------- lock ---------- */
+function lock(){
+  const setup=!vault,draft=setup&&store.get('draft'),fresh=setup&&!draft;
+  const err=h('p',{class:'err',role:'alert'});
+  const pw=h('input',{type:'password',required:true,autocomplete:fresh?'new-password':'current-password',minlength:fresh?5:null});
+  const pw2=fresh&&h('input',{type:'password',required:true,autocomplete:'new-password'});
+  const go=h('button',{class:'btn'},fresh?'Set password':'Open the library');
+  const form=h('form',{onsubmit:async e=>{e.preventDefault();err.textContent='';
+    if(!(globalThis.crypto&&crypto.subtle)){err.textContent='This page needs a secure address. Open it with https://.';return}
+    if(fresh&&pw.value!==pw2.value){err.textContent='The two passwords don’t match.';return}
+    go.disabled=true;go.textContent='Opening…';
+    try{
+      const box=vault||draft;
+      salt=box?un(box.s):crypto.getRandomValues(new Uint8Array(16));
+      key=await makeKey(pw.value,salt);
+      D=box?await open(key,box):examples();if(!vault&&!D.email)D.email=preset.email||'';
+    }catch{err.textContent=draft?'That isn’t the password you set earlier in this browser. Try again, or choose Start over below.':'That password didn’t work. Check it and try again.';go.disabled=false;go.textContent='Open the library';pw.select();return}
+    await enter();
+  }},h('h1',{},'Saron’s library'),
+    h('p',{},fresh?'Choose the password your friends will use. Pick a few unrelated words: it is what protects the page. It can’t be recovered if you forget it.':draft?'You already set a password in this browser. Enter that one, or start over to choose a new one.':'Enter the password Saron gave you.'),
+    h('label',{},'Password',pw),pw2&&h('label',{},'Same password again',pw2),h('div',{},go),err,
+    draft&&h('button',{type:'button',class:'link',onclick:()=>{if(form.dataset.sure){store.del('draft');lock()}else{form.dataset.sure=1;err.textContent='This erases the books you’ve added in this browser. Press again to start over.'}}},'Start over'));
+  const blanks=Array.from({length:44},(_,i)=>{const b={t:'blank'+i*7,a:''},l=look(b);return h('div',{class:'book'+(l.band?' band':''),style:vars(l)},h('span',{class:'spine'}))});
+  root.replaceChildren(h('main',{class:'lock'},form,h('div',{class:'row','aria-hidden':'true'},blanks)));
+  pw.focus();
+}
+async function enter(){
+  editing=!vault||location.hash==='#edit';
+  await loadMode();draw();
+}
+let published;
+async function loadMode(){
+  if(vault&&!published)published=structuredClone(D);
+  if(vault){D=structuredClone(published);
+    if(editing){const d=store.get('draft');if(d&&d.v===version)try{D=await open(key,d)}catch{}}}
+  mine=[];pos={};
+  if(!editing){const v=store.get('visit');if(v)try{const o=await open(key,v);mine=o.mine||[];pos=o.pos||{}}catch{}}
+  tidy();
+}
+/* Keep saved positions in step with the books that exist now. */
+function tidy(){
+  const seen=new Set(),out={};
+  for(const s of D.shelves)out[s.id]=(pos[s.id]||[]).filter(id=>find(id)&&!seen.has(id)&&seen.add(id));
+  for(const b of [...D.books,...mine])if(!seen.has(b.id))(out[b.shelf]||out[D.shelves[0].id]).push(b.id);
+  pos=out;
+}
+let saving=Promise.resolve();
+function save(){
+  if(editing){const by=new Map(D.books.map(b=>[b.id,b])),list=[];for(const s of D.shelves)for(const id of pos[s.id]){const b=by.get(id);if(b){b.shelf=s.id;list.push(b)}}D.books=list}
+  const snap=editing?structuredClone(D):{pos:structuredClone(pos),mine:structuredClone(mine)},k=editing?'draft':'visit';
+  saving=saving.then(async()=>{const box=await seal(key,salt,snap);box.v=version;if(!store.set(k,box)&&editing)say('This browser can’t save drafts. Download the page before you close it.')});
+  const r=document.getElementById('reset');if(r)r.hidden=!moved();
+}
+const moved=()=>D.shelves.some(s=>pos[s.id].filter(id=>!mine.some(m=>m.id===id)).join()!==D.books.filter(b=>b.shelf===s.id).map(b=>b.id).join());
+
+/* ---------- shelves ---------- */
+function spine(b){
+  const l=look(b);
+  return h('button',{type:'button',class:`book${l.band?' band':''}${b.lent?' lent':''}${hit(b)?'':' dim'}`,'data-id':b.id,style:vars(l),'aria-label':`${b.t}${b.a?' by '+b.a:''}${b.lent?', lent out':''}${b.status==='Reading'?', reading now':''}`},
+    b.status==='Reading'&&h('span',{class:'ribbon'}),
+    h('span',{class:'spine'},h('b',{class:'f'+l.f},b.t.length>30?b.t.split(/: /)[0]:b.t),b.lent?h('i',{},'Lent out'):b.a&&h('i',{},surname(b.a))));
+}
+const hit=b=>!query||(b.t+' '+b.a+' '+(b.g||'')).toLowerCase().includes(query);
+function fit(){for(const b of root.querySelectorAll('.spine b')){let s=18;b.style.fontSize=s+'px';while(s>9&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1))b.style.fontSize=--s+'px'}}
+function draw(){
+  document.body.classList.toggle('editing',editing);
+  const search=h('input',{type:'search',placeholder:'Find a book','aria-label':'Find a book',value:query,oninput:e=>{query=e.target.value.trim().toLowerCase();for(const el of root.querySelectorAll('.book'))el.classList.toggle('dim',!hit(find(el.dataset.id)))}});
+  root.replaceChildren(h('main',{class:'wrap'},
+    h('div',{class:'top'},h('div',{},h('h1',{},D.name),h('p',{},editing?'Drag books to arrange them. Open one to change its details.':'Pick books up, move them around, and open one to borrow it. '+'Your rearranging stays in your own browser.')),
+      h('div',{class:'tools'},search,!editing&&h('button',{class:'btn',onclick:recommend},'Recommend a book'))),
+    h('div',{class:'case'},D.shelves.map(s=>h('section',{'aria-label':s.name},
+      h('header',{},h('h2',{},s.name),editing&&h('button',{onclick:()=>shelfForm(s)},'Edit shelf')),
+      h('div',{class:'row','data-shelf':s.id},pos[s.id].map(id=>spine(find(id))))))),
+    h('div',{class:'foot'},h('span',{},'On a keyboard: space picks a book up, arrows move it, space puts it down.'),!editing&&h('button',{class:'link',id:'reset',hidden:!moved(),onclick:()=>{pos={};tidy();save();draw();say('Books put back.')}},'Put everything back'))),
+    editing?h('div',{class:'edit'},h('p',{},h('strong',{},'You’re editing. '),'Changes stay in this browser until you download the page and upload it to your site.'),
+      h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
+      D.books.some(b=>b.ex)&&h('button',{class:'btn quiet',onclick:()=>{D.books=D.books.filter(b=>!b.ex);tidy();save();draw()}},'Remove examples'),
+      h('button',{class:'btn quiet',onclick:settings},'Settings'),h('button',{class:'btn',onclick:download},'Download page')):'');
+  fit();
+}
+document.fonts&&document.fonts.addEventListener('loadingdone',fit);
+
+/* ---------- picking up and reshelving ---------- */
+const books=row=>[...row.querySelectorAll('.book')];
+const readPos=()=>{for(const r of root.querySelectorAll('.row'))pos[r.dataset.shelf]=books(r).map(b=>b.dataset.id)};
+function place(el,row,before){
+  if(el.parentNode===row&&(before===el||el.nextElementSibling===before))return;
+  const all=calm?[]:[...new Set([...books(el.parentNode),...books(row)])].filter(b=>b!==el),was=all.map(b=>b.getBoundingClientRect());
+  row.insertBefore(el,before);
+  all.forEach((b,i)=>{b.getAnimations().forEach(a=>a.id==='slide'&&a.cancel());const n=b.getBoundingClientRect(),x=was[i].left-n.left,y=was[i].top-n.top;if(x||y)b.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:150,easing:'ease-out'}).id='slide'});
+}
+let g=null,quiet=0;
+root.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.case .book');if(!el||e.button||g)return;
+  g={el,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',home:[el.parentNode,el.nextElementSibling]};
+  if(g.touch)g.timer=setTimeout(lift,230);
+});
+function lift(){
+  if(!g||g.ghost)return;
+  const r=g.el.getBoundingClientRect();g.dx=g.sx-r.left;g.dy=g.sy-r.top;g.tilt=0;
+  g.ghost=g.el.cloneNode(true);g.ghost.classList.add('ghost');g.ghost.setAttribute('aria-hidden','true');g.ghost.removeAttribute('data-id');
+  document.body.append(g.ghost);g.el.classList.add('gap');document.body.classList.add('drag');
+  if(g.touch&&navigator.vibrate)try{navigator.vibrate(12)}catch{}
+  tick();
+}
+function tick(){
+  if(!g||!g.ghost)return;
+  const vx=g.x-(g.px??g.x);g.px=g.x;
+  g.tilt+=((calm?0:Math.max(-14,Math.min(14,vx*1.3)))-g.tilt)*.18;
+  g.ghost.style.transformOrigin=`${g.dx}px ${g.dy}px`;
+  g.ghost.style.transform=`translate(${g.x-g.dx}px,${g.y-g.dy-8}px) rotate(${g.tilt}deg)`;
+  const m=70,s=g.y<m?g.y-m:g.y>innerHeight-m?g.y-innerHeight+m:0;if(s)scrollBy(0,s*.22);
+  aim();g.raf=requestAnimationFrame(tick);
+}
+function aim(){
+  let row,best=1e9;for(const r of root.querySelectorAll('.case .row')){const q=r.getBoundingClientRect(),d=g.y<q.top?q.top-g.y:g.y>q.bottom?g.y-q.bottom:0;if(d<best){best=d;row=r}}
+  for(const r of root.querySelectorAll('.row.over'))if(r!==row)r.classList.remove('over');row.classList.add('over');
+  const q=row.getBoundingClientRect(),x=g.x-q.left,y=Math.max(0,Math.min(q.height-1,g.y-q.top));
+  let before=null;
+  for(const b of books(row)){if(b===g.el)continue;if(b.offsetTop>y||(y<b.offsetTop+b.offsetHeight&&x<b.offsetLeft+b.offsetWidth/2)){before=b;break}}
+  place(g.el,row,before);
+}
+addEventListener('pointermove',e=>{
+  if(!g||e.pointerId!==g.id)return;g.x=e.clientX;g.y=e.clientY;
+  if(!g.ghost&&Math.hypot(g.x-g.sx,g.y-g.sy)>(g.touch?9:5)){if(g.touch){clearTimeout(g.timer);g=null}else lift()}
+});
+function drop(cancel){
+  if(!g)return;clearTimeout(g.timer);const d=g;g=null;if(!d.ghost)return;
+  cancelAnimationFrame(d.raf);quiet=Date.now()+350;
+  if(cancel)place(d.el,...d.home);
+  document.body.classList.remove('drag');root.querySelectorAll('.over').forEach(r=>r.classList.remove('over'));
+  const r=d.el.getBoundingClientRect(),end=()=>{d.ghost.remove();d.el.classList.remove('gap')};
+  if(calm)end();else{const a=d.ghost.animate([{transform:d.ghost.style.transform},{transform:`translate(${r.left}px,${r.top-10}px)`,offset:.75},{transform:`translate(${r.left}px,${r.top}px)`}],{duration:210,easing:'ease-out',fill:'forwards'});a.onfinish=end;setTimeout(end,400)}
+  if(!cancel){readPos();save()}
+}
+addEventListener('pointerup',e=>{if(g&&e.pointerId===g.id)drop(false)});
+addEventListener('pointercancel',e=>{if(g&&e.pointerId===g.id)drop(true)});
+addEventListener('touchmove',e=>{if(g&&g.ghost)e.preventDefault()},{passive:false});
+root.addEventListener('contextmenu',e=>{if(g&&g.touch)e.preventDefault()});
+root.addEventListener('dragstart',e=>e.preventDefault());
+root.addEventListener('click',e=>{const el=e.target.closest('.case .book');if(!el||Date.now()<quiet||held)return;show(find(el.dataset.id))});
+
+let held=null;
+root.addEventListener('keydown',e=>{
+  const el=e.target.closest('.case .book');if(!el)return;const b=find(el.dataset.id),rows=[...root.querySelectorAll('.case .row')];
+  const where=()=>`${shelfOf(el.parentNode.dataset.shelf).name}, place ${books(el.parentNode).indexOf(el)+1} of ${books(el.parentNode).length}`;
+  if(e.key===' '||(held&&e.key==='Enter')){e.preventDefault();if(held){held=null;el.classList.remove('held');readPos();save();say(`${b.t} put down. ${where()}.`)}else{held={el,home:[el.parentNode,el.nextElementSibling]};el.classList.add('held');say(`${b.t} picked up. ${where()}. Arrow keys move it.`)}return}
+  if(e.key==='Escape'&&held){const k=held;held=null;el.classList.remove('held');place(el,...k.home);el.focus();say('Put back.');return}
+  if(!/^Arrow/.test(e.key))return;e.preventDefault();
+  const row=el.parentNode,step={ArrowUp:-1,ArrowDown:1}[e.key];
+  if(step){const to=rows[rows.indexOf(row)+step];if(!to)return;const t=books(to)[Math.min(books(row).indexOf(el),books(to).length-1)]||null;if(held)place(el,to,t);else return t&&t.focus()}
+  else{const next=e.key==='ArrowRight'?el.nextElementSibling:el.previousElementSibling;if(!next)return;if(!held)return next.focus();place(el,row,e.key==='ArrowRight'?next.nextElementSibling:next)}
+  el.focus();say(where());
+});
+/* Browsers click a button when space is released; that must not open the book. */
+root.addEventListener('keyup',e=>{if(e.key===' '&&e.target.closest('.case .book'))e.preventDefault()});
+root.addEventListener('focusout',e=>{if(held&&e.target===held.el)setTimeout(()=>{if(held&&document.activeElement!==held.el){held.el.classList.remove('held');held=null;readPos();save()}},0)});
+
+/* ---------- dialogs ---------- */
+function modal(label,...kids){const d=h('dialog',{'aria-label':label,onclose:()=>d.remove(),onclick:e=>{if(e.target===d&&e.detail){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}},...kids);document.body.append(d);d.showModal();return d}
+const field=(name,input)=>h('label',{},name,input);
+const pick=(opts,v)=>{const s=h('select',{},opts.map(o=>h('option',{value:o[0]},o[1])));s.value=v??'';return s};
+function show(b){
+  if(editing)return bookForm(b);
+  const l=look(b),own=shelfOf(b.shelf)?.kind==='have',sent=mine.includes(b),facts=[];
+  if(b.status)facts.push(['Status',b.status==='Reading'?'Reading now':b.status]);if(b.g)facts.push(['Genre',b.g]);if(b.rating)facts.push(['Rating',`${b.rating} out of 5`]);if(b.by)facts.push(['Recommended by',b.by]);
+  const cur=D.shelves.find(s=>pos[s.id].includes(b.id));
+  const move=pick(D.shelves.map(s=>[s.id,s.name]),cur.id);move.onchange=()=>{for(const s of D.shelves)pos[s.id]=pos[s.id].filter(i=>i!==b.id);pos[move.value].push(b.id);save();draw();say('Moved to '+shelfOf(move.value).name)};
+  const d=modal(b.t,h('div',{class:'pull'},h('div',{class:`cover f${l.f}${b.t.length>42?' long':''}`,style:vars(l)},h('strong',{},b.t),h('span',{},b.a)),
+    h('div',{class:'info'},h('h2',{},b.t),b.a&&h('p',{},b.a),facts.length?h('dl',{},facts.map(f=>[h('dt',{},f[0]),h('dd',{},f[1])])):null,b.note&&h('p',{class:'note'},b.note),
+      sent&&h('p',{class:'hint'},'You recommended this. Only you see it here until Saron adds it.'),b.lent&&h('p',{},'Someone has this one right now. You can still ask for it next.'),
+      field('Move to shelf',move),
+      h('div',{class:'acts'},!sent&&h('button',{class:'btn',onclick:()=>{d.close();request(b,own)}},own?(b.lent?'Ask for it next':'Ask to borrow'):'Offer to lend it'),
+        sent&&h('button',{class:'btn quiet',onclick:()=>{mine=mine.filter(m=>m!==b);tidy();save();d.close();draw()}},'Take it off the shelf'),h('button',{class:'btn quiet',onclick:()=>d.close()},'Put it back')))));
+}
+/* Requests go to Saron's inbox through FormSubmit. If that fails, the visitor can send the email themselves. */
+async function post(m,name,reply){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(D.email).replace('%40','@'),{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,...(reply?{email:reply}:{}),message:m.b,_subject:m.s,_template:'box'})});
+    const j=await r.json();return r.ok&&String(j.success)==='true'}catch{return false}finally{clearTimeout(t)}
+}
+function sender(title,intro,fields,name,compose,after){
+  const out=h('div',{class:'form-out',role:'status'}),reply=h('input',{type:'email',autocomplete:'email'}),go=h('button',{class:'btn'},D.email?'Send to Saron':'Copy the message'),close=h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel');
+  const form=h('form',{class:'form',onsubmit:async e=>{e.preventDefault();if(go.disabled)return;const m=compose();
+    if(!D.email){after&&after();return copy(m)}
+    go.disabled=true;go.textContent='Sending…';out.replaceChildren();
+    if(await post(m,name.value.trim(),reply.value.trim())){after&&after();form.replaceChildren(h('h2',{},'Sent to Saron'),h('p',{},reply.value.trim()?'Saron can reply to '+reply.value.trim()+'.':'Saron will see your name with the message.'),h('div',{class:'acts'},h('button',{type:'button',class:'btn',onclick:()=>d.close()},'Done')));say('Sent to Saron')}
+    else{go.disabled=false;go.textContent='Try again';
+      out.replaceChildren(h('p',{class:'err'},'This didn’t send. Try again, or send it yourself:'),h('div',{class:'acts'},h('a',{class:'btn quiet',href:`mailto:${encodeURIComponent(D.email).replace('%40','@')}?subject=${encodeURIComponent(m.s)}&body=${encodeURIComponent(m.b)}`},'Open my email app'),h('button',{type:'button',class:'btn quiet',onclick:()=>copy(m)},'Copy the message')))}
+  }},h('h2',{},title),h('p',{},intro),fields,D.email&&field('Your email, so Saron can reply (optional)',reply),h('div',{class:'acts'},go,close),h('p',{class:'err'}),out);
+  const d=modal(title,form);
+  async function copy(m){try{await navigator.clipboard.writeText(m.b);out.replaceChildren(h('p',{},'Copied. Now paste it in a message to Saron.'))}catch{const t=h('textarea',{readonly:true,'aria-label':'Message'});t.value=m.b;out.replaceChildren('Copy this and send it to Saron:',t);t.select()}}
+}
+function request(b,own){
+  const name=h('input',{required:true,autocomplete:'name'}),msg=h('textarea',{});
+  sender(own?`Borrow ${b.t}`:`Lend Saron ${b.t}`,D.email?'This goes straight to Saron’s inbox.':'Copy this request and send it to Saron.',[field('Your name',name),field('Anything to add? (optional)',msg)],name,
+    ()=>({s:own?`Can I borrow ${b.t}?`:`I can lend you ${b.t}`,b:`Hi Saron,\n\n${own?`Could I borrow ${b.t}${b.a?' by '+b.a:''}${b.lent?' when it’s back':''}?`:`I have ${b.t}${b.a?' by '+b.a:''} and can lend it to you.`}${msg.value.trim()?'\n\n'+msg.value.trim():''}\n\n${name.value.trim()}`}));
+}
+function recommend(){
+  const t=h('input',{required:true}),a=h('input',{}),name=h('input',{required:true,autocomplete:'name'}),why=h('textarea',{});let done;
+  sender('Recommend a book',D.email?'This goes straight to Saron’s inbox. The book also goes on your copy of the shelf.':'Copy this and send it to Saron. The book also goes on your copy of the shelf.',[h('div',{class:'two'},field('Title',t),field('Author',a)),field('Your name',name),field('Why should Saron read it? (optional)',why)],name,
+    ()=>({s:`You should read ${t.value.trim()}`,b:`Hi Saron,\n\nYou should read:\n${t.value.trim()}${a.value.trim()?' by '+a.value.trim():''}${why.value.trim()?'\n\n'+why.value.trim():''}\n\n${name.value.trim()}`}),
+    ()=>{const s=D.shelves.find(s=>s.kind==='rec')||D.shelves.find(s=>s.kind==='want')||D.shelves[0];if(!done){done={id:uid(),shelf:s.id};mine.push(done)}Object.assign(done,{t:t.value.trim(),a:a.value.trim(),by:name.value.trim(),note:why.value.trim()});tidy();save();draw()});
+}
+function bookForm(b){
+  const t=h('input',{required:true,value:b?.t||''}),a=h('input',{value:b?.a||''}),s=pick(D.shelves.map(s=>[s.id,s.name]),b?.shelf||D.shelves[0].id),st=pick([['','Not set'],['Unread','Unread'],['Reading','Reading'],['Read','Read']],b?.status||''),r=pick([['','None'],...[5,4,3,2,1].map(n=>[n,n+' out of 5'])],b?.rating||''),g_=h('input',{value:b?.g||''}),by=h('input',{value:b?.by||''}),n=h('textarea',{value:b?.note||''}),lent=h('input',{type:'checkbox'});lent.checked=!!b?.lent;
+  const del=h('button',{type:'button',class:'btn quiet',onclick:()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Press again to remove';return}D.books=D.books.filter(x=>x!==b);tidy();save();d.close();draw()}},'Remove book');
+  const d=modal(b?'Edit book':'Add a book',h('form',{class:'form',onsubmit:e=>{e.preventDefault();if(!t.value.trim())return;const o=b||{id:uid()},old=b?.shelf;Object.assign(o,{t:t.value.trim(),a:a.value.trim(),shelf:s.value,status:st.value,rating:+r.value||0,g:g_.value.trim(),by:by.value.trim(),note:n.value.trim(),lent:lent.checked});delete o.ex;if(!b)D.books.push(o);if(b&&old!==s.value)pos[old]=pos[old].filter(i=>i!==b.id);tidy();save();d.close();draw()}},
+    h('h2',{},b?'Edit book':'Add a book'),h('div',{class:'two'},field('Title',t),field('Author',a),field('Shelf',s),field('Status',st),field('Rating',r),field('Genre',g_)),field('Recommended by',by),field('Your note, which friends can read',n),h('label',{class:'check'},lent,'Lent out'),
+    h('div',{class:'acts'},h('button',{class:'btn'},b?'Save book':'Add book'),b&&del,h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
+}
+function shelfForm(s){
+  const n=h('input',{required:true,value:s?.name||''}),k=pick([['have','Books I own (friends can ask to borrow)'],['want','Books I want (friends can offer to lend)'],['rec','Recommendations from friends']],s?.kind||'have'),err=h('p',{class:'err',role:'alert'});
+  const d=modal('Shelf',h('form',{class:'form',onsubmit:e=>{e.preventDefault();if(s){s.name=n.value.trim();s.kind=k.value}else D.shelves.push({id:uid(),name:n.value.trim(),kind:k.value});tidy();save();d.close();draw()}},h('h2',{},s?'Edit shelf':'Add a shelf'),field('Name',n),field('What’s on it',k),
+    h('div',{class:'acts'},h('button',{class:'btn'},s?'Save shelf':'Add shelf'),s&&h('button',{type:'button',class:'btn quiet',onclick:()=>{if(pos[s.id].length)err.textContent='Move or remove its books first.';else if(D.shelves.length<2)err.textContent='The library needs at least one shelf.';else{D.shelves=D.shelves.filter(x=>x!==s);tidy();save();d.close();draw()}}},'Remove shelf'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel')),err));
+}
+function parseList(text){
+  let lines=text.split(/\r?\n/).filter(x=>x.trim()),cols=['title','author','status','genre','lent to','rating','notes'];
+  if(!lines.length)return[];
+  const first=lines[0].split('\t').map(x=>x.trim().toLowerCase());if(first[0]==='title'){cols=first;lines.shift()}
+  return lines.map(l=>{
+    if(!l.includes('\t')){const i=l.toLowerCase().lastIndexOf(' by ');return i>0?{t:l.slice(0,i).trim(),a:l.slice(i+4).trim()}:{t:l.trim(),a:''}}
+    const v={};l.split('\t').forEach((x,i)=>v[cols[i]]=x.trim());
+    const stars=(v.rating||'').match(/★/g);
+    return{t:v.title,a:v.author||'',status:['Unread','Reading','Read'].includes(v.status)?v.status:'',g:v.genre||'',lent:!!v['lent to'],rating:Math.min(5,stars?stars.length:parseInt(v.rating)||0),note:v.notes||v['why i should read it']||'',by:v['recommended by']||''}}).filter(b=>b.t);
+}
+function pasteForm(){
+  const x=h('textarea',{required:true,style:{'min-height':'11em'},placeholder:'Beloved by Toni Morrison'}),s=pick(D.shelves.map(s=>[s.id,s.name]),D.shelves[0].id);
+  const d=modal('Paste a list',h('form',{class:'form',onsubmit:e=>{e.preventDefault();const l=parseList(x.value);for(const b of l)D.books.push({id:uid(),shelf:s.value,...b});tidy();save();d.close();draw();say(l.length+' books added.')}},h('h2',{},'Paste a list'),h('p',{},'Copy rows from your spreadsheet, including the header row, or type one book per line as “Title by Author”.'),field('Books',x),field('Put them on',s),h('div',{class:'acts'},h('button',{class:'btn'},'Add books'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
+}
+function settings(){
+  const n=h('input',{required:true,value:D.name}),m=h('input',{type:'email',value:D.email}),p=h('input',{type:'password',minlength:5,autocomplete:'new-password'}),p2=h('input',{type:'password',autocomplete:'new-password'}),err=h('p',{class:'err',role:'alert'});
+  const d=modal('Settings',h('form',{class:'form',onsubmit:async e=>{e.preventDefault();if(p.value!==p2.value){err.textContent='The two passwords don’t match.';return}
+    if(p.value)next={salt:crypto.getRandomValues(new Uint8Array(16)),pw:p.value};D.name=n.value.trim();D.email=m.value.trim();save();d.close();draw();if(next)say('The new password starts with the next page you download.')}},
+    h('h2',{},'Settings'),field('Name at the top',n),field('Email for requests',m),h('p',{class:'hint'},'Only people with the password can see this address. Leave it empty and friends copy the message instead.'),h('div',{class:'two'},field('New password (optional)',p),field('New password again',p2)),h('p',{class:'hint'},'A new password takes effect in the next page you download.'),h('div',{class:'acts'},h('button',{class:'btn'},'Save settings'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel')),err));
+}
+let next=null;
+async function download(){
+  let k=key,s=salt;if(next){s=next.salt;k=await makeKey(next.pw,s)}
+  const box=await seal(k,s,D);
+  const html=PAGE(document.getElementById('css').textContent,document.getElementById('app').textContent,JSON.stringify(box));
+  const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));h('a',{href:u,download:'library.html'}).click();setTimeout(()=>URL.revokeObjectURL(u),20000);
+  const d=modal('Page downloaded',h('div',{class:'form'},h('h2',{},'library.html is in your downloads'),h('p',{},'Upload it to your website in place of the old one. Your books are encrypted inside it, so nobody can read them without the password.'),!D.email&&h('p',{},'No email is set for requests, so friends will be asked to copy their message. You can add one in Settings.'),h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>d.close()},'Done'))));
+}
+addEventListener('hashchange',async()=>{if(!D||!vault)return;await saving;editing=location.hash==='#edit';await loadMode();draw()});
+
+function examples(){
+  const B=(shelf,t,a,o={})=>({id:uid(),shelf,t,a,status:'',rating:0,g:'',by:'',note:'',lent:false,ex:true,...o});
+  return{name:'Saron’s library',email:'',shelves:[{id:'have',name:'Books I have',kind:'have'},{id:'want',name:'Books I want',kind:'want'},{id:'rec',name:'Recommended by friends',kind:'rec'}],books:[
+    B('have','Beloved','Toni Morrison',{status:'Read',rating:5,g:'Fiction'}),B('have','Things Fall Apart','Chinua Achebe',{status:'Read'}),B('have','Middlemarch','George Eliot',{status:'Reading',note:'This is an example. Your own note about a book goes here.'}),B('have','The Left Hand of Darkness','Ursula K. Le Guin',{lent:true}),B('have','Invisible Cities','Italo Calvino'),B('have','Cutting for Stone','Abraham Verghese'),B('have','Kindred','Octavia E. Butler'),B('have','The Shadow King','Maaza Mengiste'),B('have','Gödel, Escher, Bach','Douglas Hofstadter'),B('have','One Hundred Years of Solitude','Gabriel García Márquez'),B('have','Persuasion','Jane Austen'),B('have','The Remains of the Day','Kazuo Ishiguro'),B('have','Frankenstein','Mary Shelley'),B('have','Pachinko','Min Jin Lee'),
+    B('want','The Name of the Rose','Umberto Eco'),B('want','Piranesi','Susanna Clarke'),B('want','The Beautiful Things That Heaven Bears','Dinaw Mengestu'),B('want','Wolf Hall','Hilary Mantel'),
+    B('rec','The Dispossessed','Ursula K. Le Guin',{by:'A friend'}),B('rec','Circe','Madeline Miller',{by:'A friend'})]};
+}
+const PAGE=(css,js,v)=>`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Saron’s library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&display=swap">
+<style id="css">${css}</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="application/json" id="vault">${v}<\/script>
+<script id="app">${js}<\/script>
+</body>
+</html>
+`;
+/* Run forms from the button press, so they also work in previews that block form submission. */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('form button:not([type=button])');if(!b||b.disabled)return;e.preventDefault();const f=b.closest('form'),bad=f.querySelector(':invalid');
+  if(bad){const m=f.querySelector('.err');if(m)m.textContent=bad.validationMessage;f.reportValidity();return}
+  f.dispatchEvent(new Event('submit',{cancelable:true}))});
+lock();
+})();
+</script>
+</body>
+</html>
