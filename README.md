@@ -2,7 +2,7 @@
 
 Personal academic website, plain static HTML/CSS with no build step.
 
-- `index.html`: home page (bio, news, publications, projects, experience, awards)
+- `index.html`: home page (bio, news, publications, projects)
 - `projects/<name>/index.html`: project write-ups
 - `assets/css/style.css`: all styles
 - `assets/img/prof_pic.jpg`: photo
