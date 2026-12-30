@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Take and Read</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&display=swap">
-<style id="css">:root{--wall:#f7f1e6;--ink:#2e241c;--soft:#6e5e4e;--case:#5a3e2b;--in:#2e1f15;--plank:#7a5538;--bone:#f7f1e6;--hot:#a8552c;--row:240px;--pl:16px;--ui:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif}
+<style id="css">:root{--wall:#f7f1e6;--ink:#2e241c;--soft:#6e5e4e;--case:#5a3e2b;--in:#2e1f15;--plank:#7a5538;--bone:#f7f1e6;--hot:#a8552c;--row:240px;--pl:16px;--ui:Arial, Helvetica, sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.5 var(--ui);min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -41,7 +40,7 @@ h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spaci
 .spine{position:absolute;left:0;right:1px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 11px;overflow:hidden;box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b;transition:transform .16s}
 .spine b{font-weight:700;line-height:1.05;flex:1;min-height:0;max-width:calc(var(--w) - 9px);overflow:hidden}
 .spine i{font:600 10.5px/1 var(--ui);max-height:88px;text-align:right;flex:none;opacity:.92}
-.f0{font-family:var(--ui)}.f1{font-family:"Young Serif",Georgia,serif}.f2{font-family:"Besley",Rockwell,"Roboto Slab",serif}
+.f0{font-family:var(--ui)}.f1{font-family:var(--ui)}.f2{font-family:var(--ui)}
 .band .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,inset 0 6px 0 var(--c),inset 0 9px 0 var(--t)}
 .ribbon{position:absolute;z-index:1;left:42%;width:9px;height:26px;background:#c99a4e;bottom:calc(var(--pl) + var(--h) - 13px);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .book:focus-visible .spine{transform:translateY(-8px)}
@@ -340,7 +339,6 @@ const PAGE=(css,js,v)=>`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Take and Read</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&display=swap">
 <style id="css">${css}</style>
 </head>
 <body>
