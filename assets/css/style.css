@@ -35,8 +35,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", Roboto, "Segoe UI", "Helvetica Neue", Arial,
-    sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   display: flex;
@@ -362,7 +361,7 @@ a.card:focus {
   --plank: #7a5538;
   --bone: #f7f1e6;
   --ochre: #c99a4e;
-  --ui: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --ui: Arial, Helvetica, sans-serif;
 }
 
 body {
