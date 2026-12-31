@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Take and Read</title>
-<style id="css">:root{--wall:#f7f1e6;--ink:#2e241c;--soft:#6e5e4e;--case:#5a3e2b;--in:#2e1f15;--plank:#7a5538;--bone:#f7f1e6;--hot:#a8552c;--row:240px;--pl:16px;--ui:Arial, Helvetica, sans-serif}
+<style id="css">:root{--wall:#fff;--ink:#16181d;--soft:#5b616e;--case:#7a4e2a;--in:#38251a;--plank:#9c6b3d;--bone:#fff;--hot:#1c5a38;--row:240px;--pl:16px;--ui:Arial, Helvetica, sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.5 var(--ui);min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -18,43 +18,43 @@ h1,h2,p{margin:0}
 .btn.quiet:hover{background:#ffffff55}
 label{display:block;font-weight:600;font-size:.94rem}
 label input,label select,label textarea{display:block;width:100%;margin-top:.25rem;font-weight:400;font-size:1rem}
-input,select,textarea{background:#fff;border:2px solid #9b8a78;border-radius:3px;padding:.5em .6em}
+input,select,textarea{background:#fff;border:2px solid #8a909c;border-radius:3px;padding:.5em .6em}
 textarea{min-height:5.5em;resize:vertical}
 .check{display:flex;gap:.5em;align-items:center}.check input{width:1.15em;height:1.15em;margin:0}
 .err{color:#a32113;font-weight:600;min-height:1.5em}
 .wrap{max-width:1180px;margin:auto;padding:clamp(20px,4vw,52px) clamp(12px,3vw,40px) 120px}
 .top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin-bottom:26px}
 .top>div:first-child{flex:1 1 340px}
-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spacing:-.035em}
-.top p{margin-top:.8em;max-width:52ch;color:#4e3f33}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.05;font-weight:700}
+.top p{margin-top:.8em;max-width:52ch;color:#3c414b}
 .tools{display:flex;gap:10px;flex-wrap:wrap}.tools input{width:200px}
-.case{background:var(--case);padding:14px;border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 2px #3d2a1c}
+.case{background:repeating-linear-gradient(91deg,#0000 0 7px,#3a200c14 7px 9px,#0000 9px 22px,#ffffff0a 22px 24px,#0000 24px 37px),var(--case);padding:14px;border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 2px #4a2d17}
 .case section+section{margin-top:14px}
 .case header{display:flex;align-items:center;gap:12px;padding:2px 4px 9px;color:var(--bone)}
 .case h2{font-size:1.16rem;font-weight:650}
-.case header button{background:none;border:0;color:#e6d6c0;text-decoration:underline;cursor:pointer;padding:4px}
-.row{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;min-height:var(--row);padding:0 14px;background:repeating-linear-gradient(to bottom,var(--in) 0 calc(var(--row) - var(--pl)),var(--plank) calc(var(--row) - var(--pl)) calc(var(--row) - 3px),#3d2a1c calc(var(--row) - 3px) var(--row))}
-.row:empty::after{content:"Nothing on this shelf yet.";color:#cdb89c;position:absolute;left:18px;bottom:28px}
-.row.over{box-shadow:inset 0 0 0 3px #c99a4e}
+.case header button{background:none;border:0;color:#f3e8d8;text-decoration:underline;cursor:pointer;padding:4px}
+.row{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;min-height:var(--row);padding:0 14px;background:repeating-linear-gradient(to bottom,var(--in) 0 calc(var(--row) - var(--pl)),var(--plank) calc(var(--row) - var(--pl)) calc(var(--row) - 3px),#4a2d17 calc(var(--row) - 3px) var(--row))}
+.row:empty::after{content:"Nothing on this shelf yet.";color:#d9c4a6;position:absolute;left:18px;bottom:28px}
+.row.over{box-shadow:inset 0 0 0 3px #ffd23f}
 .book{position:relative;height:var(--row);width:var(--w);border:0;padding:0;background:none;cursor:grab;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .spine{position:absolute;left:0;right:1px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 11px;overflow:hidden;box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b;transition:transform .16s}
 .spine b{font-weight:700;line-height:1.05;flex:1;min-height:0;max-width:calc(var(--w) - 9px);overflow:hidden}
 .spine i{font:600 10.5px/1 var(--ui);max-height:88px;text-align:right;flex:none;opacity:.92}
 .f0{font-family:var(--ui)}.f1{font-family:var(--ui)}.f2{font-family:var(--ui)}
 .band .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,inset 0 6px 0 var(--c),inset 0 9px 0 var(--t)}
-.ribbon{position:absolute;z-index:1;left:42%;width:9px;height:26px;background:#c99a4e;bottom:calc(var(--pl) + var(--h) - 13px);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.ribbon{position:absolute;z-index:1;left:42%;width:9px;height:26px;background:#ffd23f;bottom:calc(var(--pl) + var(--h) - 13px);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .book:focus-visible .spine{transform:translateY(-8px)}
 @media(hover:hover){.book:hover .spine{transform:translateY(-8px)}}
-.book:focus-visible{outline:0}.book:focus-visible .spine{outline:3px solid #ffd257;outline-offset:1px}
-.lent .spine{background:none;color:#e0cfb6;box-shadow:none;border:2px dashed #9a7a5c}
+.book:focus-visible{outline:0}.book:focus-visible .spine{outline:3px solid #ffd23f;outline-offset:1px}
+.lent .spine{background:none;color:#f3e8d8;box-shadow:none;border:2px dashed #b08a5e}
 .art{position:absolute;left:0;bottom:var(--pl);width:var(--aw);height:var(--h);transition:transform .16s}
 .art svg{display:block;width:100%;height:100%;overflow:visible}
-.obj:focus-visible .art{outline:3px solid #ffd257;outline-offset:1px}
+.obj:focus-visible .art{outline:3px solid #ffd23f;outline-offset:1px}
 @media(hover:hover){.obj:hover .art{transform:translateY(-3px)}}
-.held .art{transform:translateY(-14px)!important;outline:3px solid #c99a4e}
+.held .art{transform:translateY(-14px)!important;outline:3px solid #ffd23f}
 .ghost .art,.ghost:hover .art{transform:none}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite;transition:opacity .25s}
-.smoke,.steam{fill:none;stroke:#e6d6c0;stroke-width:2.5;stroke-linecap:round;opacity:0}
+.smoke,.steam{fill:none;stroke:#f3e8d8;stroke-width:2.5;stroke-linecap:round;opacity:0}
 .out .flame{opacity:0;animation:none}.out .smoke{animation:rise 1.6s ease-out}
 .steam{animation:rise 3.4s ease-out infinite}.steam+.steam{animation-delay:1.5s}
 .poke .steam{animation-duration:.9s;stroke-width:4}
@@ -74,14 +74,14 @@ h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spaci
 .stacked{margin-left:calc(-1*var(--w))!important}
 .ontop{pointer-events:none;z-index:1}.cat.ontop{z-index:5}.ontop .art{pointer-events:auto;left:calc((var(--w) - var(--aw))/2);bottom:calc(var(--pl) + var(--up,0px))}
 .flat.gap::after,.ontop.gap::after{bottom:calc(var(--pl) + var(--up,0px))}
-.front{position:absolute;left:6px;right:8px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:2px 4px 4px 2px;padding:20px 10px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:inset 8px 0 0 #00000026,inset 9px 0 0 #ffffff26,3px 0 0 #efe6d6,4px 0 0 #b9a88f;transition:transform .16s}
+.front{position:absolute;left:6px;right:8px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:2px 4px 4px 2px;padding:20px 10px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:inset 8px 0 0 #00000026,inset 9px 0 0 #ffffff26,3px 0 0 #fff,4px 0 0 #c3c8d1;transition:transform .16s}
 .front b{font-size:21px;line-height:1.08;overflow-wrap:anywhere}.front i{font:600 12px/1.2 var(--ui);opacity:.92}
-.talker{position:absolute;left:-5px;right:-7px;bottom:0;background:#fffaf0;color:var(--ink);border-top:4px solid #c99a4e;border-radius:2px;padding:6px 7px 7px;font:400 12px/1.25 var(--ui);text-align:center;box-shadow:0 2px 6px #1a100877}
+.talker{position:absolute;left:-5px;right:-7px;bottom:0;background:#fff;color:var(--ink);border-top:4px solid #ffd23f;border-radius:2px;padding:6px 7px 7px;font:400 12px/1.25 var(--ui);text-align:center;box-shadow:0 2px 6px #00000077}
 .talker strong{display:block}
 .face .ribbon{left:78%}
 @media(hover:hover){.book:hover .front{transform:translateY(-6px)}}
-.book:focus-visible .front{outline:3px solid #ffd257;outline-offset:1px}
-.held .front{transform:translateY(-14px);outline:3px solid #c99a4e}
+.book:focus-visible .front{outline:3px solid #ffd23f;outline-offset:1px}
+.held .front{transform:translateY(-14px);outline:3px solid #ffd23f}
 .drip{position:fixed;z-index:98;width:5px;height:8px;border-radius:50% 50% 50% 50%/70% 70% 35% 35%;background:#a9d3e6;pointer-events:none}
 /* cat: drawn in front, because its tail hangs over the shelf below */
 .cat{z-index:5}
@@ -105,19 +105,19 @@ h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spaci
 .dim{opacity:.16}
 .gap>*{visibility:hidden}
 .gap::after{content:"";position:absolute;left:2px;right:3px;bottom:var(--pl);height:var(--h);background:#ffffff14;border-radius:3px}
-.held .spine{transform:translateY(-14px)!important;outline:3px solid #c99a4e!important}
+.held .spine{transform:translateY(-14px)!important;outline:3px solid #ffd23f!important}
 .ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;cursor:grabbing;margin:0!important}.ghost *{pointer-events:none!important}
-.ghost .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,12px 16px 14px #1a100877}
+.ghost .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,12px 16px 14px #00000077}
 .ghost .spine,.ghost:hover .spine{transform:none;transition:none}
 body.drag,body.drag *{cursor:grabbing!important}
-.foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px;color:#4e3f33}
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px;color:#3c414b}
 .link{border:0;background:none;text-decoration:underline;cursor:pointer;font-weight:600;padding:4px 0}
 .edit{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bone);border-top:3px solid var(--ink);padding:10px clamp(12px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .edit p{flex:1 1 260px;font-size:.92rem;line-height:1.35}
 .edit .btn{padding:.45em .8em}
 body.editing .wrap{padding-bottom:240px}
-dialog{border:0;padding:0;border-radius:4px;background:var(--bone);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 24px 70px #1a100888}
-dialog::backdrop{background:#2e1f15b8}
+dialog{border:0;padding:0;border-radius:4px;background:var(--bone);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 24px 70px #00000088}
+dialog::backdrop{background:#0a1630b8}
 .pull{display:grid;grid-template-columns:250px 1fr}
 .cover{background:var(--c);color:var(--t);padding:34px 22px 22px 34px;min-height:370px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 12px 0 0 #00000026,inset 14px 0 0 #ffffff26;overflow-wrap:anywhere}
 .cover strong{font-size:1.85rem;line-height:1.08;font-weight:700}.cover.long strong{font-size:1.3rem}.cover span{font:600 1rem/1.3 var(--ui)}
@@ -151,7 +151,7 @@ dialog::backdrop{background:#2e1f15b8}
 .star::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe9b0aa 0,transparent 60%);opacity:.35;transition:opacity .4s}
 .star.on::before{inset:2px;animation:none}.star.on::after{opacity:1}
 @keyframes beckon{50%{transform:scale(.6);opacity:.65}}
-.ladder{background:linear-gradient(to top,#2e1f15 0,#33305a 22%,#7c5a8a 42%,#d98a72 62%,#f4c67e 80%,#fff1cc 100%) 0 100%/100% 420%;transition:background-position .7s ease-out}
+.ladder{background:linear-gradient(to top,#38251a 0,#33305a 22%,#7c5a8a 42%,#d98a72 62%,#f4c67e 80%,#fff1cc 100%) 0 100%/100% 420%;transition:background-position .7s ease-out}
 .climb{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer}
 .world{position:absolute;left:50%;bottom:0;width:0;height:0;transition:transform .5s ease-out;pointer-events:none}
 .rails{position:absolute;bottom:104px;left:-46px;width:92px;border:solid #b98a4e;border-width:0 9px;transform-origin:50% 100%}
@@ -168,11 +168,12 @@ dialog::backdrop{background:#2e1f15b8}
 .room>svg{position:absolute;inset:0;width:100%;height:100%}.room [role=button]{cursor:pointer}
 .room .lampglow{transition:opacity .4s}.room .off .lampglow{opacity:0}.room .shade{transition:fill .4s}.room .off .shade{fill:#8f7a55}
 .room .fire{animation:flicker 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.room .fire+.fire{animation-duration:.8s}
-.door{position:absolute;margin:0;transform-origin:0 50%;pointer-events:none;box-shadow:0 0 0 2px #3d2a1c}
+.door{position:absolute;margin:0;transform-origin:0 50%;pointer-events:none;box-shadow:0 0 0 2px #4a2d17}
 @media(max-width:620px){.rung span,.rung.now span{left:50%;top:58px;transform:translateX(-50%)}.rung.now{z-index:1}.pull{grid-template-columns:1fr}.cover{min-height:190px}.two{grid-template-columns:1fr}.tools,.tools input{width:100%}.edit p{flex-basis:100%}.row{padding:0 6px}.case{padding:8px}}
 @media(prefers-reduced-motion:reduce){.flat .spine,.ontop .art,.spine,.art,.front,.grow{transition:none}.obj *,.egg *,.egg *::before{animation:none!important}.steam{opacity:.45}.fly{transform:translate(90px,36px)}.poke .heart{opacity:1}}
-.site{display:flex;flex-wrap:wrap;align-items:center;gap:.35em 1.5em;max-width:1280px;margin:0 auto;padding:1em;font:400 17px/1.5 var(--ui);border-bottom:1px solid #e9dfcd}
-.site a{color:#4a3f35;text-decoration:none}.site a:hover{color:#8a5a2b}.site .me{font-weight:700;font-size:1.05em;padding-right:1em}.site [aria-current]{color:#8a5a2b}
+.site{display:flex;flex-wrap:wrap;gap:.2em 1.5em;padding:.85em max(20px,calc((100% - 1100px)/2));background:#1c5a38;font:400 17px/1.6 var(--ui)}
+.site a{color:#fff;text-decoration:none}.site a:hover,.site [aria-current]{text-decoration:underline;text-underline-offset:.25em}.site a:focus-visible{outline-color:#ffd23f}.site .me{font-weight:700;margin-right:auto}
+@media(max-width:560px){.site{column-gap:1.2em}.site .me{width:100%}}
 .top .who{color:var(--ink);margin-top:.5em}
 </style>
 </head>
@@ -180,7 +181,7 @@ dialog::backdrop{background:#2e1f15b8}
 <nav class="site"><a class="me" href="/">Saron Samuel</a><a href="/#news">News</a><a href="/#publications">Publications</a><a href="/#projects">Projects</a><a href="/library" aria-current="page">Library</a></nav>
 <div id="root"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<script type="application/json" id="vault">{"v":"b428e9feb2385","data":{"name":"Take and Read","email":"c3NhbXVlMjFAamh1LmVkdQ==","area":"friends in the Baltimore/DC area","shelves":[{"id":"have","name":"Books I have","kind":"have"},{"id":"want","name":"Books I want","kind":"want"},{"id":"rec","name":"Recommended by friends","kind":"rec"}],"books":[{"id":"b14","shelf":"have","t":"On Living Simply","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b2","shelf":"have","t":"On the Psalms","a":"St Basil the Great","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b9","shelf":"have","t":"On the Apostolic Preaching","a":"St Irenaeus","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b92892c978342","shelf":"have","t":"Oil lamp","a":"","obj":"lamp"},{"id":"b18","shelf":"have","t":"On the Providence of God","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"ba87af38c6e2c","shelf":"have","t":"Ethiopian cross","a":"","obj":"cross"},{"id":"b15","shelf":"have","t":"The Ethiopian Orthodox Tewahedo Church","a":"Ephraim Isaac","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b17","shelf":"have","t":"Defending the Ancient Faith","a":"Deacon Mihret Melaku","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b5","shelf":"have","t":"Timeless Truth in Truthless Times","a":"George Bassilios","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b22","shelf":"have","t":"Elements","a":"A Priest of the Oriental Church","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b4","shelf":"have","t":"I Need Answers","a":"Deacon Dawit Mulumeh","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"bb31265855a2d","shelf":"have","t":"Icon of Mary and Jesus","a":"","obj":"icon"},{"id":"b20","shelf":"have","t":"The Everything Jesus Book","a":"John Kennedy","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b19","shelf":"have","t":"The Everything Mary Book","a":"Jenny Schroedel and Rev John Schroedel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be8214681b6bd","shelf":"have","t":"The Gospel of Mark as a Model for Action","a":"John Paul Heil","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be3dd9ebef6e5","shelf":"have","t":"The Case for Christ","a":"Lee Strobel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b23","shelf":"have","t":"The Crucified Jesus","a":"Fr. Menassa Youhanna","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"be29cfe64d7f2","shelf":"have","t":"Candle","a":"","obj":"candle"},{"id":"b25","shelf":"have","t":"If You Love Me: Serving Christ and the Church in Spirit and Truth","a":"Matthew the Poor","status":"Reading","rating":0,"g":"","by":"","note":"","lent":false,"pose":"face"},{"id":"b13","shelf":"have","t":"Remember Thy First Love","a":"Archimandrite Zacharias","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b16","shelf":"have","t":"Thirty Steps to Heaven","a":"Vassilios Papavassiliou","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"steps"},{"id":"b12","shelf":"have","t":"Discernment","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b99dcaa0b20e5","shelf":"have","t":"Can You Drink the Cup?","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b8","shelf":"have","t":"The Holy Spirit and His Work in Us","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7b743d8db691","shelf":"have","t":"Calmness","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7","shelf":"have","t":"Service and Humility","a":"the Sons of Pope Kyrillos VI (group authorship)","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b11","shelf":"have","t":"The Ruthless Elimination of Hurry","a":"John Comer","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b74ada913d234","shelf":"have","t":"Having a Mary Heart in a Martha World","a":"Joanna Weaver","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"bdd3b59cfa663","shelf":"have","t":"Consider the Lilies","a":"Jonny Ardavanis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b3","shelf":"have","t":"The Road Back to You","a":"Ian Cron and Suzanna Stabile","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"bf30a98a15635","shelf":"have","t":"The Sin of Certainty","a":"Peter Enns","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b10","shelf":"have","t":"Take this Bread","a":"Sara Miles","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b0d2bd1163b3a","shelf":"have","t":"Coffee pot","a":"","obj":"coffee"},{"id":"b1","shelf":"have","t":"The Problem of Pain","a":"CS Lewis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b6","shelf":"have","t":"The Lost Saint","a":"Christine Rogers","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"door"},{"id":"b21","shelf":"have","t":"Wider Than Heaven","a":"multi-author anthology","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"sky"},{"id":"b24","shelf":"have","t":"The Incendus Letters","a":"Joshua Karras","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"b1d5b6f0a5cbe","shelf":"have","t":"Monstera","a":"","obj":"monstera"},{"id":"bc04c14a4e113","shelf":"have","t":"Watering can","a":"","obj":"can"},{"id":"b5c66371479aa","shelf":"have","t":"Cat","a":"","obj":"cat"},{"id":"b26","shelf":"rec","t":"Forgiving as Unity with Christ","a":"Dr. Robert Enright","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b27","shelf":"want","t":"On the Incarnation","a":"St Athanasius","status":"","rating":0,"g":"","by":"","note":"","lent":false}]}}</script>
+<script type="application/json" id="vault">{"v":"ba2fa277ee77f","data":{"name":"Take and Read","email":"c3NhbXVlMjFAamh1LmVkdQ==","area":"friends in the Baltimore/DC area","shelves":[{"id":"have","name":"Books I have","kind":"have"},{"id":"want","name":"Books I want","kind":"want"},{"id":"rec","name":"Recommended by friends","kind":"rec"}],"books":[{"id":"b14","shelf":"have","t":"On Living Simply","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b2","shelf":"have","t":"On the Psalms","a":"St Basil the Great","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b9","shelf":"have","t":"On the Apostolic Preaching","a":"St Irenaeus","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"bf30a98a15635","shelf":"have","t":"The Sin of Certainty","a":"Peter Enns","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b92892c978342","shelf":"have","t":"Oil lamp","a":"","obj":"lamp"},{"id":"b18","shelf":"have","t":"On the Providence of God","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"ba87af38c6e2c","shelf":"have","t":"Ethiopian cross","a":"","obj":"cross"},{"id":"b15","shelf":"have","t":"The Ethiopian Orthodox Tewahedo Church","a":"Ephraim Isaac","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b17","shelf":"have","t":"Defending the Ancient Faith","a":"Deacon Mihret Melaku","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b5","shelf":"have","t":"Timeless Truth in Truthless Times","a":"George Bassilios","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b22","shelf":"have","t":"Elements","a":"A Priest of the Oriental Church","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b4","shelf":"have","t":"I Need Answers","a":"Deacon Dawit Mulumeh","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"bb31265855a2d","shelf":"have","t":"Icon of Mary and Jesus","a":"","obj":"icon"},{"id":"b20","shelf":"have","t":"The Everything Jesus Book","a":"John Kennedy","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b19","shelf":"have","t":"The Everything Mary Book","a":"Jenny Schroedel and Rev John Schroedel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be8214681b6bd","shelf":"have","t":"The Gospel of Mark as a Model for Action","a":"John Paul Heil","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be3dd9ebef6e5","shelf":"have","t":"The Case for Christ","a":"Lee Strobel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b23","shelf":"have","t":"The Crucified Jesus","a":"Fr. Menassa Youhanna","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"be29cfe64d7f2","shelf":"have","t":"Candle","a":"","obj":"candle"},{"id":"b25","shelf":"have","t":"If You Love Me: Serving Christ and the Church in Spirit and Truth","a":"Matthew the Poor","status":"Reading","rating":0,"g":"","by":"","note":"","lent":false,"pose":"face"},{"id":"b13","shelf":"have","t":"Remember Thy First Love","a":"Archimandrite Zacharias","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b16","shelf":"have","t":"Thirty Steps to Heaven","a":"Vassilios Papavassiliou","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"steps"},{"id":"b12","shelf":"have","t":"Discernment","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b99dcaa0b20e5","shelf":"have","t":"Can You Drink the Cup?","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b8","shelf":"have","t":"The Holy Spirit and His Work in Us","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7b743d8db691","shelf":"have","t":"Calmness","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7","shelf":"have","t":"Service and Humility","a":"the Sons of Pope Kyrillos VI (group authorship)","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b11","shelf":"have","t":"The Ruthless Elimination of Hurry","a":"John Comer","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b74ada913d234","shelf":"have","t":"Having a Mary Heart in a Martha World","a":"Joanna Weaver","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"bdd3b59cfa663","shelf":"have","t":"Consider the Lilies","a":"Jonny Ardavanis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b3","shelf":"have","t":"The Road Back to You","a":"Ian Cron and Suzanna Stabile","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"b10","shelf":"have","t":"Take this Bread","a":"Sara Miles","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b0d2bd1163b3a","shelf":"have","t":"Coffee pot","a":"","obj":"coffee"},{"id":"b1","shelf":"have","t":"The Problem of Pain","a":"CS Lewis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b6","shelf":"have","t":"The Lost Saint","a":"Christine Rogers","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"door"},{"id":"b21","shelf":"have","t":"Wider Than Heaven","a":"multi-author anthology","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"sky"},{"id":"b24","shelf":"have","t":"The Incendus Letters","a":"Joshua Karras","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"b1d5b6f0a5cbe","shelf":"have","t":"Monstera","a":"","obj":"monstera"},{"id":"bc04c14a4e113","shelf":"have","t":"Watering can","a":"","obj":"can"},{"id":"b5c66371479aa","shelf":"have","t":"Cat","a":"","obj":"cat"},{"id":"b26","shelf":"rec","t":"Forgiving as Unity with Christ","a":"Dr. Robert Enright","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b27","shelf":"want","t":"On the Incarnation","a":"St Athanasius","status":"","rating":0,"g":"","by":"","note":"","lent":false}]}}</script>
 <script id="app">(async()=>{'use strict';
 const root=document.getElementById('root'),live=document.getElementById('live');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -196,7 +197,7 @@ let D=vault.data;D.email=un(D.email||'');
 const published=structuredClone(D);
 let pos={},poses={},mine=[],editing=false,query='';
 
-const CLOTH=[['#c99a4e','#2e241c'],['#a8552c','#fff'],['#4f6b4a','#fff'],['#9fb1b3','#2e241c'],['#efe6d6','#2e241c'],['#cfa592','#2e241c'],['#3e4a5e','#fff'],['#a9a26c','#2e241c'],['#6b3f35','#fff']];
+const CLOTH=[['#c2a04a','#1f1a12'],['#b48a5c','#1f1a12'],['#2f5a45','#fff'],['#93a9b8','#16181d'],['#ebe5d6','#1f1a12'],['#7c2632','#fff'],['#2f4668','#fff'],['#a3a68a','#1f1a12'],['#5d3b52','#fff']];
 const hash=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822519);return(x^x>>>13)>>>0};
 function look(b){const n=hash(b.t+b.a),c=CLOTH[n%9],len=b.t.length;return{c:c[0],t:c[1],f:(n>>>5)%3,band:(n>>>9)%3===0,w:Math.min(66,34+(n>>>12)%12+(len>16?10:0)+(len>34?8:0)),h:164+(n>>>17)%44}}
 const vars=l=>({'--c':l.c,'--t':l.t,'--w':l.w+'px','--h':l.h+'px'});
