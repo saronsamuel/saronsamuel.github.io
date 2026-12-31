@@ -47,11 +47,66 @@ h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.95;font-weight:800;letter-spaci
 @media(hover:hover){.book:hover .spine{transform:translateY(-8px)}}
 .book:focus-visible{outline:0}.book:focus-visible .spine{outline:3px solid #ffd257;outline-offset:1px}
 .lent .spine{background:none;color:#e0cfb6;box-shadow:none;border:2px dashed #9a7a5c}
+.art{position:absolute;left:0;bottom:var(--pl);width:var(--aw);height:var(--h);transition:transform .16s}
+.art svg{display:block;width:100%;height:100%;overflow:visible}
+.obj:focus-visible .art{outline:3px solid #ffd257;outline-offset:1px}
+@media(hover:hover){.obj:hover .art{transform:translateY(-3px)}}
+.held .art{transform:translateY(-14px)!important;outline:3px solid #c99a4e}
+.ghost .art,.ghost:hover .art{transform:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite;transition:opacity .25s}
+.smoke,.steam{fill:none;stroke:#e6d6c0;stroke-width:2.5;stroke-linecap:round;opacity:0}
+.out .flame{opacity:0;animation:none}.out .smoke{animation:rise 1.6s ease-out}
+.steam{animation:rise 3.4s ease-out infinite}.steam+.steam{animation-delay:1.5s}
+.poke .steam{animation-duration:.9s;stroke-width:4}
+.halo{transition:fill .3s}.poke .halo{fill:#fff3c4}
+.poke .glint{animation:glint .9s ease-in-out}
+.poke .sway{animation:sway .9s ease-in-out;transform-origin:56px 176px}
+.leaf.new{animation:sprout .8s cubic-bezier(.3,1.5,.5,1)}
+.grow{transition:transform .8s ease-out;transform-origin:56px 176px}
+/* stacks settle downwards when something is pulled out */
+.flat .spine,.ontop .art{transition:transform .16s,bottom .22s cubic-bezier(.5,0,.9,.6)}
+/* ways a book can sit: leaning on its neighbour, lying in a stack, or facing out */
+.lean .spine{left:var(--off);right:auto;width:calc(var(--bw) - 1px);rotate:calc(-1*var(--deg));transform-origin:0 100%}
+.lean .spine b{max-width:calc(var(--bw) - 9px)}
+.flat{pointer-events:none}.flat .spine{pointer-events:auto;writing-mode:horizontal-tb;left:var(--off);right:auto;width:var(--len);bottom:calc(var(--pl) + var(--up,0px));padding:0 12px;border-radius:2px}
+.flat .spine b{max-width:none;min-width:0;max-height:calc(var(--h) - 4px);text-align:left}.flat .spine i{max-width:76px}
+.flat .ribbon{display:none}
+.stacked{margin-left:calc(-1*var(--w))!important}
+.ontop{pointer-events:none;z-index:1}.cat.ontop{z-index:5}.ontop .art{pointer-events:auto;left:calc((var(--w) - var(--aw))/2);bottom:calc(var(--pl) + var(--up,0px))}
+.flat.gap::after,.ontop.gap::after{bottom:calc(var(--pl) + var(--up,0px))}
+.front{position:absolute;left:6px;right:8px;bottom:var(--pl);height:var(--h);background:var(--c);color:var(--t);border-radius:2px 4px 4px 2px;padding:20px 10px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:inset 8px 0 0 #00000026,inset 9px 0 0 #ffffff26,3px 0 0 #efe6d6,4px 0 0 #b9a88f;transition:transform .16s}
+.front b{font-size:21px;line-height:1.08;overflow-wrap:anywhere}.front i{font:600 12px/1.2 var(--ui);opacity:.92}
+.talker{position:absolute;left:-5px;right:-7px;bottom:0;background:#fffaf0;color:var(--ink);border-top:4px solid #c99a4e;border-radius:2px;padding:6px 7px 7px;font:400 12px/1.25 var(--ui);text-align:center;box-shadow:0 2px 6px #1a100877}
+.talker strong{display:block}
+.face .ribbon{left:78%}
+@media(hover:hover){.book:hover .front{transform:translateY(-6px)}}
+.book:focus-visible .front{outline:3px solid #ffd257;outline-offset:1px}
+.held .front{transform:translateY(-14px);outline:3px solid #c99a4e}
+.drip{position:fixed;z-index:98;width:5px;height:8px;border-radius:50% 50% 50% 50%/70% 70% 35% 35%;background:#a9d3e6;pointer-events:none}
+/* cat: drawn in front, because its tail hangs over the shelf below */
+.cat{z-index:5}
+.breath{animation:breathe 3.6s ease-in-out infinite;transform-origin:60px 62px}
+.tail{animation:flick 7s ease-in-out infinite;transform-origin:105px 55px}
+.zz,.heart{opacity:0}.zz{animation:float 4.5s ease-out infinite}.zz+.zz{animation-delay:2.2s}
+.open{opacity:0}.awake .open,.ghost .open{opacity:1}.awake .shut,.ghost .shut,.awake .zz,.ghost .zz,.poke .zz{visibility:hidden}
+.poke .heart{animation:float 1.5s ease-out}.poke .heart+.heart{animation-delay:.25s}.poke .tail{animation-duration:1.2s}
+@keyframes breathe{50%{transform:scaleY(1.035)}}
+@keyframes flick{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-11deg)}90%{transform:rotate(9deg)}95%{transform:rotate(-5deg)}}
+@keyframes float{0%{opacity:0;transform:translateY(8px)}30%{opacity:.95}100%{opacity:0;transform:translate(7px,-24px)}}
+/* butterfly */
+.fly{animation:flyby 16s ease-in-out infinite}.wing{animation:flap .32s ease-in-out infinite alternate;transform-origin:0 0}
+@keyframes flap{to{transform:scaleX(.3)}}
+@keyframes flyby{0%{transform:translate(150px,-14px)}12%{transform:translate(112px,34px)}22%{transform:translate(86px,26px)}30%,52%{transform:translate(90px,36px)}62%{transform:translate(40px,2px)}72%{transform:translate(2px,38px)}80%,90%{transform:translate(8px,50px)}100%{transform:translate(150px,-14px)}}
+@keyframes flicker{0%,100%{transform:scale(1)}30%{transform:scale(.9,1.08) skewX(3deg)}65%{transform:scale(1.05,.92) skewX(-3deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes glint{50%{fill:#fff0b8}}
+@keyframes sway{25%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}}
+@keyframes sprout{from{transform:scale(0)}}
 .dim{opacity:.16}
 .gap>*{visibility:hidden}
 .gap::after{content:"";position:absolute;left:2px;right:3px;bottom:var(--pl);height:var(--h);background:#ffffff14;border-radius:3px}
 .held .spine{transform:translateY(-14px)!important;outline:3px solid #c99a4e!important}
-.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;cursor:grabbing;margin:0}
+.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;cursor:grabbing;margin:0!important}.ghost *{pointer-events:none!important}
 .ghost .spine{box-shadow:inset 3px 0 0 #ffffff2e,inset -4px 0 0 #0000002b,12px 16px 14px #1a100877}
 .ghost .spine,.ghost:hover .spine{transform:none;transition:none}
 body.drag,body.drag *{cursor:grabbing!important}
@@ -74,8 +129,48 @@ dialog::backdrop{background:#2e1f15b8}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .hint{color:var(--soft);font-size:.92rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:620px){.pull{grid-template-columns:1fr}.cover{min-height:190px}.two{grid-template-columns:1fr}.tools,.tools input{width:100%}.edit p{flex-basis:100%}.row{padding:0 6px}.case{padding:8px}}
-@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+/* hidden surprises: full-screen scenes behind three of the books */
+.egg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;background:none;box-shadow:none;border-radius:0;overflow:hidden;color:#fffaf0}
+.egg::backdrop{background:none}.egg:focus{outline:0}
+.egg>.scene{position:absolute;inset:0;overflow:hidden}
+.egg-bar{position:absolute;z-index:9;top:14px;right:14px;display:flex;gap:8px}
+.egg-bar button{border:0;border-radius:3px;padding:.5em .9em;background:#1c1420b8;color:#fffaf0;font-weight:600;font-size:.94rem;cursor:pointer}.egg-bar button:hover{background:#1c1420}
+.egg :focus-visible{outline-color:#ffd257}
+.verse{position:absolute;left:0;right:0;bottom:7vh;padding:0 20px;text-align:center;font-size:clamp(1.05rem,2.4vw,1.5rem);line-height:1.35;opacity:0;transition:opacity 1.4s .5s;pointer-events:none}.verse small{display:block;font-size:.7em;opacity:.8;margin-top:.3em}
+.done .verse{opacity:1}
+.tome{position:absolute;left:50%;top:50%;width:190px;height:266px;margin:-133px 0 0 -95px;perspective:1100px;pointer-events:none}
+.tome i{position:absolute;inset:0;border-radius:2px 5px 5px 2px;background:radial-gradient(circle at 50% 50%,#6d78c9,#141a3f 75%);box-shadow:0 18px 50px #000a}
+.tome b{position:absolute;inset:0;border-radius:2px 5px 5px 2px;background:var(--c);color:var(--t);padding:26px 18px;font-size:1.6rem;line-height:1.1;transform-origin:0 50%;box-shadow:inset 9px 0 0 #00000026}
+.sky{background:radial-gradient(ellipse at 50% 115%,#4a3f7d 0,#1b2150 42%,#0a0d26 100%)}.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.stars{position:absolute;left:50%;top:44%;width:min(58vw,40vh);aspect-ratio:2/3;translate:-50% -50%}
+.stars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stars line{stroke:#ffe3a0;stroke-width:.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s,stroke-width .8s}.stars line.on{stroke-dashoffset:0}
+.done .stars line{stroke-width:1;filter:drop-shadow(0 0 2px #ffd57a)}
+.star{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.star::before{content:"";position:absolute;inset:8px;background:#ffeec4;clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);animation:beckon 2.4s ease-in-out infinite;transition:inset .4s}
+.star::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe9b0aa 0,transparent 60%);opacity:.35;transition:opacity .4s}
+.star.on::before{inset:2px;animation:none}.star.on::after{opacity:1}
+@keyframes beckon{50%{transform:scale(.6);opacity:.65}}
+.ladder{background:linear-gradient(to top,#2e1f15 0,#33305a 22%,#7c5a8a 42%,#d98a72 62%,#f4c67e 80%,#fff1cc 100%) 0 100%/100% 420%;transition:background-position .7s ease-out}
+.climb{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer}
+.world{position:absolute;left:50%;bottom:0;width:0;height:0;transition:transform .5s ease-out;pointer-events:none}
+.rails{position:absolute;bottom:104px;left:-46px;width:92px;border:solid #b98a4e;border-width:0 9px;transform-origin:50% 100%}
+.rung{position:absolute;left:-44px;width:88px;height:9px;background:#d3a24c;border-radius:4px}
+.rung span{position:absolute;left:112px;top:-11px;white-space:nowrap;background:#fffaf0;color:var(--ink);border-radius:3px;padding:3px 9px;font-weight:600;font-size:.88rem;opacity:0;transform:translateX(-10px);transition:.35s}.rung span b{color:#a8552c;margin-right:.45em}
+.rung.now span{opacity:1;transform:none}.rung.past span{opacity:.0}
+.climber{position:absolute;z-index:2;left:-36px;width:72px;height:92px;transition:bottom .35s cubic-bezier(.4,1.5,.6,1)}.climber svg{width:100%;height:100%;overflow:visible;transition:transform .2s}.climber.odd svg{transform:scaleX(-1) rotate(-3deg)}
+.cloud{position:absolute;height:34px;border-radius:40px;background:#ffffff40}.cloud::before{content:"";position:absolute;left:22%;bottom:10px;width:46%;height:46px;border-radius:50%;background:inherit}
+.gate{position:absolute;left:-110px;width:220px;height:250px}.gate svg{width:100%;height:100%;overflow:visible}
+.gate .leaf-l,.gate .leaf-r{transition:transform 1.5s .3s ease-in-out}.gate .leaf-l{transform-origin:30px 0}.gate .leaf-r{transform-origin:190px 0}.done .leaf-l,.done .leaf-r{transform:scaleX(.12)}
+.rays{opacity:0;transition:opacity 1.6s .6s;transform-origin:110px 130px;animation:turn 60s linear infinite}.done .rays{opacity:1}
+.ladder .verse{color:#4a2d1c;bottom:4vh;width:fit-content;max-width:calc(100% - 28px);margin:auto;padding:10px 22px;background:#fffaf0;border-radius:4px}@keyframes turn{to{transform:rotate(360deg)}}
+.openbook{position:absolute;left:-120px;bottom:34px;width:240px;height:80px}
+.room>svg{position:absolute;inset:0;width:100%;height:100%}.room [role=button]{cursor:pointer}
+.room .lampglow{transition:opacity .4s}.room .off .lampglow{opacity:0}.room .shade{transition:fill .4s}.room .off .shade{fill:#8f7a55}
+.room .fire{animation:flicker 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.room .fire+.fire{animation-duration:.8s}
+.door{position:absolute;margin:0;transform-origin:0 50%;pointer-events:none;box-shadow:0 0 0 2px #3d2a1c}
+@media(max-width:620px){.rung span,.rung.now span{left:50%;top:58px;transform:translateX(-50%)}.rung.now{z-index:1}.pull{grid-template-columns:1fr}.cover{min-height:190px}.two{grid-template-columns:1fr}.tools,.tools input{width:100%}.edit p{flex-basis:100%}.row{padding:0 6px}.case{padding:8px}}
+@media(prefers-reduced-motion:reduce){.flat .spine,.ontop .art,.spine,.art,.front,.grow{transition:none}.obj *,.egg *,.egg *::before{animation:none!important}.steam{opacity:.45}.fly{transform:translate(90px,36px)}.poke .heart{opacity:1}}
 .site{display:flex;flex-wrap:wrap;align-items:center;gap:.35em 1.5em;max-width:1280px;margin:0 auto;padding:1em;font:400 17px/1.5 var(--ui);border-bottom:1px solid #e9dfcd}
 .site a{color:#4a3f35;text-decoration:none}.site a:hover{color:#8a5a2b}.site .me{font-weight:700;font-size:1.05em;padding-right:1em}.site [aria-current]{color:#8a5a2b}
 .top .who{color:var(--ink);margin-top:.5em}
@@ -85,7 +180,7 @@ dialog::backdrop{background:#2e1f15b8}
 <nav class="site"><a class="me" href="/">Saron Samuel</a><a href="/#news">News</a><a href="/#publications">Publications</a><a href="/#projects">Projects</a><a href="/library" aria-current="page">Library</a></nav>
 <div id="root"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<script type="application/json" id="vault">{"v":"b8aa91638781e","data":{"name":"Take and Read","email":"c3NhbXVlMjFAamh1LmVkdQ==","area":"friends in the Baltimore/DC area","shelves":[{"id":"have","name":"Books I have","kind":"have"},{"id":"want","name":"Books I want","kind":"want"},{"id":"rec","name":"Recommended by friends","kind":"rec"}],"books":[{"id":"b1","shelf":"have","t":"The Problem of Pain","a":"CS Lewis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b2","shelf":"have","t":"On the Psalms","a":"St Basil the Great","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b3","shelf":"have","t":"The Road Back to You","a":"Ian Cron and Suzanna Stabile","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b4","shelf":"have","t":"I Need Answers","a":"Deacon Dawit Mulumeh","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b5","shelf":"have","t":"Timeless Truth in Truthless Times","a":"George Bassilios","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b6","shelf":"have","t":"The Lost Saint","a":"Christine Rogers","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7","shelf":"have","t":"Service and Humility","a":"the Sons of Pope Kyrillos VI (group authorship)","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b9","shelf":"have","t":"On the Apostolic Preaching","a":"St Irenaeus","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b10","shelf":"have","t":"Take this Bread","a":"Sara Miles","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b11","shelf":"have","t":"The Ruthless Elimination of Hurry","a":"John Comer","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b12","shelf":"have","t":"Discernment","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b13","shelf":"have","t":"Remember Thy First Love","a":"Archimandrite Zacharias","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b14","shelf":"have","t":"On Living Simply","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b15","shelf":"have","t":"The Ethiopian Orthodox Tewahedo Church","a":"Ephraim Isaac","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b16","shelf":"have","t":"Thirty Steps to Heaven","a":"Vassilios Papavassiliou","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b17","shelf":"have","t":"Defending the Ancient Faith","a":"Deacon Mihret Melaku","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b18","shelf":"have","t":"On the Providence of God","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b19","shelf":"have","t":"The Everything Mary Book","a":"Jenny Schroedel and Rev John Schroedel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b20","shelf":"have","t":"The Everything Jesus Book","a":"John Kennedy","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b21","shelf":"have","t":"Wider Than Heaven","a":"multi-author anthology","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b22","shelf":"have","t":"Elements","a":"A Priest of the Oriental Church","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b23","shelf":"have","t":"The Crucified Jesus","a":"Fr. Menassa Youhanna","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b24","shelf":"have","t":"The Incendus Letters","a":"Joshua Karras","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b25","shelf":"have","t":"If You Love Me","a":"Matthew the Poor","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b8","shelf":"have","t":"The Holy Spirit and His Work in Us","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be8214681b6bd","shelf":"have","t":"The Gospel of Mark as a Model for Action","a":"John Paul Heil","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b26","shelf":"rec","t":"Forgiving as Unity with Christ","a":"Dr. Robert Enright","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b27","shelf":"want","t":"On the Incarnation","a":"St Athanasius","status":"","rating":0,"g":"","by":"","note":"","lent":false}]}}</script>
+<script type="application/json" id="vault">{"v":"b428e9feb2385","data":{"name":"Take and Read","email":"c3NhbXVlMjFAamh1LmVkdQ==","area":"friends in the Baltimore/DC area","shelves":[{"id":"have","name":"Books I have","kind":"have"},{"id":"want","name":"Books I want","kind":"want"},{"id":"rec","name":"Recommended by friends","kind":"rec"}],"books":[{"id":"b14","shelf":"have","t":"On Living Simply","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b2","shelf":"have","t":"On the Psalms","a":"St Basil the Great","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b9","shelf":"have","t":"On the Apostolic Preaching","a":"St Irenaeus","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b92892c978342","shelf":"have","t":"Oil lamp","a":"","obj":"lamp"},{"id":"b18","shelf":"have","t":"On the Providence of God","a":"St John Chrysostom","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"ba87af38c6e2c","shelf":"have","t":"Ethiopian cross","a":"","obj":"cross"},{"id":"b15","shelf":"have","t":"The Ethiopian Orthodox Tewahedo Church","a":"Ephraim Isaac","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b17","shelf":"have","t":"Defending the Ancient Faith","a":"Deacon Mihret Melaku","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b5","shelf":"have","t":"Timeless Truth in Truthless Times","a":"George Bassilios","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b22","shelf":"have","t":"Elements","a":"A Priest of the Oriental Church","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b4","shelf":"have","t":"I Need Answers","a":"Deacon Dawit Mulumeh","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"bb31265855a2d","shelf":"have","t":"Icon of Mary and Jesus","a":"","obj":"icon"},{"id":"b20","shelf":"have","t":"The Everything Jesus Book","a":"John Kennedy","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b19","shelf":"have","t":"The Everything Mary Book","a":"Jenny Schroedel and Rev John Schroedel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be8214681b6bd","shelf":"have","t":"The Gospel of Mark as a Model for Action","a":"John Paul Heil","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"be3dd9ebef6e5","shelf":"have","t":"The Case for Christ","a":"Lee Strobel","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b23","shelf":"have","t":"The Crucified Jesus","a":"Fr. Menassa Youhanna","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"be29cfe64d7f2","shelf":"have","t":"Candle","a":"","obj":"candle"},{"id":"b25","shelf":"have","t":"If You Love Me: Serving Christ and the Church in Spirit and Truth","a":"Matthew the Poor","status":"Reading","rating":0,"g":"","by":"","note":"","lent":false,"pose":"face"},{"id":"b13","shelf":"have","t":"Remember Thy First Love","a":"Archimandrite Zacharias","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b16","shelf":"have","t":"Thirty Steps to Heaven","a":"Vassilios Papavassiliou","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"steps"},{"id":"b12","shelf":"have","t":"Discernment","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b99dcaa0b20e5","shelf":"have","t":"Can You Drink the Cup?","a":"Henri Nouwen","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b8","shelf":"have","t":"The Holy Spirit and His Work in Us","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7b743d8db691","shelf":"have","t":"Calmness","a":"H.H. Pope Shenouda III","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b7","shelf":"have","t":"Service and Humility","a":"the Sons of Pope Kyrillos VI (group authorship)","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b11","shelf":"have","t":"The Ruthless Elimination of Hurry","a":"John Comer","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b74ada913d234","shelf":"have","t":"Having a Mary Heart in a Martha World","a":"Joanna Weaver","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"bdd3b59cfa663","shelf":"have","t":"Consider the Lilies","a":"Jonny Ardavanis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b3","shelf":"have","t":"The Road Back to You","a":"Ian Cron and Suzanna Stabile","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"bf30a98a15635","shelf":"have","t":"The Sin of Certainty","a":"Peter Enns","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b10","shelf":"have","t":"Take this Bread","a":"Sara Miles","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"flat"},{"id":"b0d2bd1163b3a","shelf":"have","t":"Coffee pot","a":"","obj":"coffee"},{"id":"b1","shelf":"have","t":"The Problem of Pain","a":"CS Lewis","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b6","shelf":"have","t":"The Lost Saint","a":"Christine Rogers","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"door"},{"id":"b21","shelf":"have","t":"Wider Than Heaven","a":"multi-author anthology","status":"","rating":0,"g":"","by":"","note":"","lent":false,"egg":"sky"},{"id":"b24","shelf":"have","t":"The Incendus Letters","a":"Joshua Karras","status":"","rating":0,"g":"","by":"","note":"","lent":false,"pose":"lean"},{"id":"b1d5b6f0a5cbe","shelf":"have","t":"Monstera","a":"","obj":"monstera"},{"id":"bc04c14a4e113","shelf":"have","t":"Watering can","a":"","obj":"can"},{"id":"b5c66371479aa","shelf":"have","t":"Cat","a":"","obj":"cat"},{"id":"b26","shelf":"rec","t":"Forgiving as Unity with Christ","a":"Dr. Robert Enright","status":"","rating":0,"g":"","by":"","note":"","lent":false},{"id":"b27","shelf":"want","t":"On the Incarnation","a":"St Athanasius","status":"","rating":0,"g":"","by":"","note":"","lent":false}]}}</script>
 <script id="app">(async()=>{'use strict';
 const root=document.getElementById('root'),live=document.getElementById('live');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -99,7 +194,7 @@ const b64=t=>btoa(unescape(encodeURIComponent(t))),un=t=>{try{return decodeURICo
 const vault=JSON.parse(document.getElementById('vault').textContent),version=vault.v;
 let D=vault.data;D.email=un(D.email||'');
 const published=structuredClone(D);
-let pos={},mine=[],editing=false,query='';
+let pos={},poses={},mine=[],editing=false,query='';
 
 const CLOTH=[['#c99a4e','#2e241c'],['#a8552c','#fff'],['#4f6b4a','#fff'],['#9fb1b3','#2e241c'],['#efe6d6','#2e241c'],['#cfa592','#2e241c'],['#3e4a5e','#fff'],['#a9a26c','#2e241c'],['#6b3f35','#fff']];
 const hash=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822519);return(x^x>>>13)>>>0};
@@ -116,9 +211,9 @@ const find=id=>D.books.find(b=>b.id===id)||mine.find(b=>b.id===id);
 
 const wantsEdit=()=>/[#&]edit\b/.test(location.hash);
 function start(){
-  editing=wantsEdit();D=structuredClone(published);mine=[];pos={};
+  editing=wantsEdit();D=structuredClone(published);mine=[];pos={};poses={};
   if(editing){const d=store.get('draft2');if(d&&d.v===version)D=d.data}
-  else{const v=store.get('visit2');if(v){mine=v.mine||[];pos=v.pos||{}}}
+  else{const v=store.get('visit2');if(v){mine=v.mine||[];if(v.v===version){pos=v.pos||{};poses=v.poses||{}}}}
   tidy();draw();
 }
 /* Earlier versions of this page kept drafts encrypted. This brings one into the current library. */
@@ -141,36 +236,109 @@ function tidy(){
 }
 function save(){
   if(editing){const by=new Map(D.books.map(b=>[b.id,b])),list=[];for(const s of D.shelves)for(const id of pos[s.id]){const b=by.get(id);if(b){b.shelf=s.id;list.push(b)}}D.books=list}
-  if(!store.set(editing?'draft2':'visit2',editing?{v:version,data:D}:{pos,mine})&&editing)say('This browser can’t save drafts. Download the page before you close it.');
-  const r=document.getElementById('reset');if(r)r.hidden=!moved();
+  if(!store.set(editing?'draft2':'visit2',editing?{v:version,data:D}:{v:version,pos,poses,mine})&&editing)say('This browser can’t save drafts. Download the page before you close it.');
+  const r=document.getElementById('reset');if(r)r.hidden=!changed();
 }
+const changed=()=>moved()||Object.keys(poses).length>0||water()>0;
 const moved=()=>D.shelves.some(s=>pos[s.id].filter(id=>!mine.some(m=>m.id===id)).join()!==D.books.filter(b=>b.shelf===s.id).map(b=>b.id).join());
 
+/* ---------- objects on the shelves ---------- */
+const flame=(x,y)=>`<g class="flame"><path d="M${x} ${y}c-8-6-6-13 0-22c6 9 8 16 0 22z" fill="#f0a63c"/><path d="M${x} ${y}c-4-3-3-7 0-12c3 5 4 9 0 12z" fill="#fff0b8"/></g><path class="smoke" d="M${x} ${y-4}q-5-6 0-12t0-12"/>`;
+const OBJ={
+  lamp:{n:'Oil lamp',w:76,h:62,hint:'light or put out',svg:()=>`${flame(68,28)}<path d="M20 34c-16-10-20 12-4 14" fill="none" stroke="#a8552c" stroke-width="5"/><path d="M12 40c0-9 14-13 26-13c10 0 18 3 24 1c5-2 10-1 10 3c0 6-8 9-13 14c-5 6-12 9-23 9c-14 0-24-5-24-14z" fill="#b9653a"/><ellipse cx="36" cy="31" rx="11" ry="3.5" fill="#7d3d20"/><path d="M22 43h30" stroke="#e6b98c" stroke-width="2.5" stroke-dasharray="3 4"/><path d="M26 53h22l4 9H22z" fill="#8f4826"/>`},
+  cross:{n:'Ethiopian cross',w:78,h:142,hint:'make it shine',svg:()=>`<g transform="translate(6)"><g class="glint" fill="#d3a24c"><path fill-rule="evenodd" d="M33 24L55 46L33 68L11 46zM33 34L21 46L33 58L45 46z"/><path d="M30 40h6v3h3v6h-3v3h-6v-3h-3v-6h3z"/><path d="M29 28L23 9Q33 14 43 9L37 28zM29 64L25 80h16L37 64zM15 42L-1 36Q4 46-1 56L15 50zM51 42L67 36Q62 46 67 56L51 50z"/><circle cx="33" cy="6" r="4"/><path d="M30 78h6v50h-6zM26 88h14v5H26zM18 134q0-8 15-8t15 8v8H18z"/></g><g fill="none" stroke="#d3a24c" stroke-width="3.5"><circle cx="17" cy="29" r="7"/><circle cx="49" cy="29" r="7"/><circle cx="17" cy="63" r="7"/><circle cx="49" cy="63" r="7"/></g></g>`},
+  icon:{n:'Icon of Mary and Jesus',w:80,h:104,hint:'make it glow',svg:()=>`<path d="M4 104V28Q40-16 76 28V104z" fill="#7a5538"/><path d="M11 97V32Q40-4 69 32V97z" fill="#dcae55"/><circle class="halo" cx="37" cy="41" r="18" fill="#f3d48a"/><path d="M14 97c0-24 6-32 11-40c-3-22 27-24 25-2c7 8 14 18 14 42z" fill="#34466b"/><ellipse cx="38" cy="43" rx="8" ry="10" fill="#9a6340"/><path d="M29 45c0-16 19-16 18-1c-5-7-12-7-18 1z" fill="#263552"/><circle class="halo" cx="52" cy="63" r="10.5" fill="#f3d48a"/><path d="M41 97c0-14 4-22 11-26c8 4 10 14 9 26z" fill="#b5532f"/><circle cx="52" cy="64" r="6.5" fill="#9a6340"/><path d="M46 62c1-7 11-7 12 0c-4-3-8-3-12 0z" fill="#3a2418"/><path d="M26 82q14 8 26 0" fill="none" stroke="#9a6340" stroke-width="5" stroke-linecap="round"/>`},
+  candle:{n:'Candle',w:58,h:118,hint:'light or blow out',svg:()=>`${flame(29,30)}<path d="M29 38v-9" stroke="#3a2a1e" stroke-width="2.5"/><path d="M18 40q11-6 22 0v62H18z" fill="#f5ead2"/><path d="M18 40q11-6 22 0v5c-2 0-2 14-5 14s-1-11-5-11s-2 7-5 7s-3-8-7-8z" fill="#fffaf0"/><path d="M8 100h42l-5 12H13z" fill="#c99a4e"/><path d="M16 112h26v6H16z" fill="#a67a35"/><path d="M50 102c9-3 9 9-2 7" fill="none" stroke="#c99a4e" stroke-width="3"/>`},
+  coffee:{n:'Coffee pot',w:82,h:118,hint:'warm it up',svg:()=>`<path class="steam" d="M36 20q-6-6 0-12t0-12"/><path class="steam" d="M43 20q6-6 0-12t0-12"/><path d="M46 38c26-2 30 26 14 38" fill="none" stroke="#8d4a30" stroke-width="6"/><path d="M17 72L4 52l5-3l18 18z" fill="#8d4a30"/><path d="M33 28h14l2 30c14 5 21 16 21 28c0 15-12 26-30 26s-30-11-30-26c0-12 7-23 21-28z" fill="#a35a3a"/><path d="M30 24q10-6 20 0v6H30z" fill="#c99a4e"/><path d="M13 78h54M11 86h58" stroke="#efd9b4" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M22 112h36v6H22z" fill="#6b3f35"/>`},
+  monstera:{n:'Monstera',w:112,h:212,tip:'Hold the watering can over it',svg:n=>monstera(n??water())},
+  cat:{n:'Cat',w:206,h:112,hint:'pet it',svg:()=>`<g transform="scale(1.75)"><g class="breath"><path d="M14 64C0 40 26 14 62 14C99 14 118 38 110 64z" fill="#d9822b"/><path d="M58 15q5 8 1 17M73 16q7 8 4 18M88 22q8 7 6 17" fill="none" stroke="#b5601a" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="88" cy="50" rx="20" ry="14" fill="#e39240"/></g><g class="tail"><path d="M103 54C116 62 111 76 109 86C107 98 114 105 121 99" fill="none" stroke="#c9721f" stroke-width="9" stroke-linecap="round"/><path d="M114.5 101Q118 102 121 99" fill="none" stroke="#fbe6c8" stroke-width="9" stroke-linecap="round"/><path d="M107.5 71l9 1M105 82l9 1.5" stroke="#a5561a" stroke-width="3.5" stroke-linecap="round"/></g><path d="M61 57V71" stroke="#e39240" stroke-width="10.5" stroke-linecap="round"/><path d="M61 71v1" stroke="#fbe6c8" stroke-width="10.5" stroke-linecap="round"/><path d="M13 34L12 13L28 25zM36 25L52 13L51 34z" fill="#e39240"/><path d="M16 28L15.500 18L23 25zM41 25L48.500 18L48 28z" fill="#f0b9a0"/><ellipse cx="32" cy="43" rx="22" ry="18" fill="#e99a48"/><path d="M32 26v7M25.500 27l1.500 6M38.500 27L37 33" stroke="#b5601a" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="51" rx="10" ry="6.5" fill="#fbe6c8"/><path d="M29.500 47h5L32 50z" fill="#b5534a"/><path d="M32 50v2M32 52q-3 3-5 1M32 52q3 3 5 1M10 47l9 1M10 53l9-2M54 47l-9 1M54 53l-9-2" fill="none" stroke="#7a4a22" stroke-width="1.200" stroke-linecap="round"/><path d="M18 42q4 4 8 0" fill="none" stroke="#5a3215" stroke-width="2" stroke-linecap="round"/><path class="shut" d="M38 42q4 4 8 0" fill="none" stroke="#5a3215" stroke-width="2" stroke-linecap="round"/><g class="open"><circle cx="42" cy="42" r="4.5" fill="#dcec9a"/><ellipse cx="42" cy="42" rx="1.5" ry="4" fill="#2e1f15"/></g><path class="zz" d="M52 8h7l-7 8h7" fill="none" stroke="#e6d6c0" stroke-width="2"/><path class="zz" d="M61-2h6l-6 7h6" fill="none" stroke="#e6d6c0" stroke-width="1.800"/><path class="heart" d="M30 12c-9-6-6-12-2-11c1 0 2 1 2 2c0-1 1-2 2-2c4-1 7 5-2 11z" fill="#e8736a"/><path class="heart" d="M46 6c-9-6-6-12-2-11c1 0 2 1 2 2c0-1 1-2 2-2c4-1 7 5-2 11z" fill="#f0958c"/></g>`},
+  can:{n:'Watering can',w:88,h:72,tip:'Pick it up and hold it over the monstera',svg:()=>`<path d="M34 28q14-30 38 0" fill="none" stroke="#7f979d" stroke-width="5"/><path d="M70 34c20-2 18 28-1 28" fill="none" stroke="#7f979d" stroke-width="5"/><path d="M36 62L12 30l6-4l22 20z" fill="#8aa1a7"/><path class="spout" d="M4 31L20 19l3 5L8 36z" fill="#7f979d"/><path d="M33 28h40l3 44H30z" fill="#9fb1b3"/><path d="M32 40h42l.6 6H31.4z" fill="#c99a4e"/>`}
+};
+const LEAVES=[[46,138,-24,.7],[70,130,26,.75],[32,116,-52,.85],[86,104,48,.9],[50,92,-14,1],[24,80,-40,.92],[82,64,20,1],[52,52,-6,1.05]],FULL=LEAVES.length-2;
+const side='<path d="M0 0C5-12 17-13 16-5C16 0 8 3 0 1z" fill="#f0a63c"/><path d="M0 1C8 2 13 6 10 11C7 14 1 8 0 3z" fill="#e0803a"/><circle cx="11" cy="-6" r="1.8" fill="#fff0b8"/>',BUTTERFLY=`<g class="fly"><g transform="rotate(14) scale(.95)"><g class="wing">${side}</g><g transform="scale(-1 1)"><g class="wing">${side}</g></g><path d="M0-4V8M0-4l-3-6M0-4l3-6" stroke="#4a2d1c" stroke-width="1.8" stroke-linecap="round"/></g></g>`;
+const water=()=>Math.max(0,Math.min(FULL,+store.get('plant')||0));
+function monstera(n,fresh){
+  const young='M0 0C3 7 14 9 19 3C25-8 14-28 0-42C-14-28-25-8-19 3C-14 9-3 7 0 0Z',split='M0 0C3 7 14 9 19 3C21 0 22-3 22-6L9-8L22-11C22-14 21-17 19-20L8-17L17-24C15-28 12-31 9-34L5-25L6-36C4-38 2-40 0-42C-2-40-4-38-6-36L-5-25L-9-34C-12-31-15-28-17-24L-8-17L-19-20C-21-17-22-14-22-11L-9-8L-22-6C-22-3-21 0-19 3C-14 9-3 7 0 0Z',on=LEAVES.slice(0,n+2);
+  return `<g class="sway"><g class="grow" style="transform:scale(${.62+.38*n/FULL})">${on.map(([x,y])=>`<path d="M56 178Q${56+(x-56)*.2} ${(y+178)/2} ${x} ${y}" fill="none" stroke="#5d8a4e" stroke-width="3"/>`).join('')}${on.map(([x,y,r,z],i)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})"><g class="leaf${fresh&&i===on.length-1?' new':''}"><path d="${i<2?young:split}" fill="${['#5f9a58','#4d8850','#6aa55f'][i%3]}"/><path d="M0 0V-35" stroke="#b9d6a0" stroke-width="1.4"/></g></g>`).join('')}</g></g><path d="M34 178h44l-6 34H40z" fill="#c4683e"/><path d="M30 172h52v11H30z" fill="#d67d50"/>${n>=FULL?BUTTERFLY:''}`;
+}
+const unlit=new Set();
+function prop(b){
+  const o=OBJ[b.obj];
+  return h('button',{type:'button',class:`book obj ${b.obj}${unlit.has(b.id)?' out':''}${query?' dim':''}`,'data-id':b.id,style:{'--w':o.w+'px','--aw':o.w+'px','--h':o.h+'px'},title:o.tip?`${o.n}. ${o.tip}`:`${o.n}: click to ${o.hint}`,'aria-label':b.obj==='can'?'Watering can. Press Enter to water the monstera':b.obj==='monstera'?'Monstera. Water it with the watering can':`${o.n}. Press Enter to ${o.hint}`},art(o));
+}
+const art=(o,...a)=>{const e=h('span',{class:'art','aria-hidden':'true'});e.innerHTML=`<svg viewBox="0 0 ${o.w} ${o.h}">${o.svg(...a)}</svg>`;return e};
+const once=(el,c,ms)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c);clearTimeout(el['t'+c]);el['t'+c]=setTimeout(()=>el.classList.remove(c),ms)};
+const plants=()=>[...root.querySelectorAll('.case .obj')].filter(e=>find(e.dataset.id).obj==='monstera');
+function grow(el){
+  const n=water();if(n>=FULL){once(el,'poke',900);return say('The monstera is fully grown, and very happy.')}
+  store.set('plant',n+1);for(const p of plants())p.querySelector('.art svg').innerHTML=monstera(n+1,true);
+  const r=document.getElementById('reset');if(r)r.hidden=false;
+  say(n+1>=FULL?'The monstera is fully grown, and a butterfly has come to visit.':'The monstera grew a new leaf.');
+}
+/* Pouring: the can has to be carried to the plant and held over it. */
+function pour(){
+  const now=performance.now(),p=plants().find(e=>{const r=e.getBoundingClientRect();return g.x>r.left-15&&g.x<r.right+95&&g.y>r.top-90&&g.y<r.bottom-20});
+  if(!p){g.since=0;return false}
+  if(!g.since){g.since=now;g.last=0}
+  if(now-g.since>850){g.since=now;g.wet=true;grow(p)}
+  if(!calm&&now-g.last>75&&g.tilt<-18){g.last=now;const r=g.ghost.querySelector('.spout').getBoundingClientRect(),d=h('i',{class:'drip',style:{left:r.left+Math.random()*12+'px',top:r.bottom-6+'px'}});document.body.append(d);d.animate([{transform:'none',opacity:1},{transform:'translateY(85px)',opacity:.2}],{duration:430,easing:'ease-in'}).onfinish=()=>d.remove()}
+  return true;
+}
+function poke(b,keys){
+  const el=root.querySelector(`[data-id="${b.id}"]`),o=OBJ[b.obj];if(!el)return;
+  if(b.obj==='can'&&keys&&plants()[0])grow(plants()[0]);
+  else if(b.obj==='can')say('Pick up the watering can and hold it over the monstera.');
+  else if(b.obj==='lamp'||b.obj==='candle'){const off=el.classList.toggle('out');off?unlit.add(b.id):unlit.delete(b.id);say(o.n+(off?' put out.':' lit.'))}
+  else{once(el,'poke',b.obj==='monstera'?900:1800);say(b.obj==='monstera'?'The monstera would like some water.':b.obj==='cat'?'The cat purrs.':o.n+'.')}
+}
+
 /* ---------- shelves ---------- */
+const poseOf=b=>(editing?b.pose:poses[b.id]??b.pose)||'';
 function spine(b){
-  const l=look(b);
-  return h('button',{type:'button',class:`book${l.band?' band':''}${b.lent?' lent':''}${hit(b)?'':' dim'}`,'data-id':b.id,style:vars(l),'aria-label':`${b.t}${b.a?' by '+b.a:''}${b.lent?', lent out':''}${b.status==='Reading'?', reading now':''}`},
-    b.status==='Reading'&&h('span',{class:'ribbon'}),
+  if(b.obj)return prop(b);
+  const l=look(b),n=hash(b.t),v=vars(l),pose=poseOf(b);
+  if(pose==='lean'){const a=6+n%4,r=a*Math.PI/180,off=Math.round(l.h*Math.sin(r));Object.assign(v,{'--bw':l.w+'px','--deg':a+'deg','--off':off+'px','--w':Math.ceil(off+l.w*Math.cos(r))+'px'})}
+  if(pose==='flat'){const th=Math.round(l.w*.55)+8;Object.assign(v,{'--len':l.h+'px','--off':n%3*5+'px','--h':th+'px','--w':l.h+12+'px'})}
+  if(pose==='face')Object.assign(v,{'--w':'142px','--h':'196px'});
+  const line=b.note&&b.note.length<=60?b.note:'';
+  return h('button',{type:'button',class:`book${pose?' '+pose:''}${l.band&&pose!=='flat'?' band':''}${b.lent?' lent':''}${hit(b)?'':' dim'}`,'data-id':b.id,style:v,'aria-label':`${b.t}${b.a?' by '+b.a:''}${b.lent?', lent out':''}${b.status==='Reading'?', reading now':''}`},
+    b.status==='Reading'&&pose!=='face'&&h('span',{class:'ribbon'}),
+    pose==='face'?h('span',{class:'front'},h('b',{},b.t.split(/: /)[0]),b.a&&h('i',{},b.a),(b.status==='Reading'||line)&&h('span',{class:'talker'},b.status==='Reading'&&h('strong',{},'Currently reading'),line)):
     h('span',{class:'spine'},h('b',{class:'f'+l.f},b.t.length>30?b.t.split(/: /)[0]:b.t),b.lent?h('i',{},'Lent out'):b.a&&h('i',{},surname(b.a))));
 }
+/* Books lying flat next to each other form a stack, and a small object right after them sits on top. */
+function arrange(row){
+  const els=books(row),px=(e,k)=>parseFloat(e.style.getPropertyValue(k))||0;let run=[],up=0;
+  for(const e of els){e.classList.remove('stacked','ontop');e.style.margin='';e.style.removeProperty('--up');if(e.classList.contains('obj'))e.style.setProperty('--w',px(e,'--aw')+'px');if(e.classList.contains('flat'))e.style.setProperty('--w',px(e,'--len')+12+'px')}
+  const close=()=>{const w=Math.max(0,...run.map(e=>px(e,'--w')));for(const e of run)e.style.setProperty('--w',w+'px');run=[];up=0;return w};
+  for(const e of els){
+    const flat=e.classList.contains('flat'),hgt=px(e,'--h'),fits=up+hgt<=212;
+    if(flat){if(run.length&&!fits)close();if(run.length)e.classList.add('stacked');e.style.setProperty('--up',up+'px');run.push(e);up+=hgt}
+    else if(run.length&&e.classList.contains('obj')&&fits&&(px(e,'--aw')<130||e.classList.contains('cat'))){const y=up,w=close();e.classList.add('stacked','ontop');e.style.setProperty('--up',y+'px');e.style.setProperty('--w',w+'px')}
+    else close();
+  }
+  close();
+  /* a wide right margin keeps an object on the same row as the book after it */
+  els.forEach((e,i)=>{const n=els[i+1];if(e.classList.contains('obj')&&!e.classList.contains('ontop')&&n&&!n.classList.contains('obj')){const w=px(n,'--w')+'px';e.style.marginRight=w;n.style.marginLeft='-'+w}});
+}
 const hit=b=>!query||(b.t+' '+b.a+' '+(b.g||'')).toLowerCase().includes(query);
-function fit(){for(const b of root.querySelectorAll('.spine b')){let s=18;b.style.fontSize=s+'px';while(s>9&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1))b.style.fontSize=--s+'px'}}
+function fit(el=root){for(const b of el.querySelectorAll('.spine b')){let s=18;b.style.fontSize=s+'px';while(s>9&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1))b.style.fontSize=--s+'px'}}
 function draw(){
   document.body.classList.toggle('editing',editing);
-  const search=h('input',{type:'search',placeholder:'Find a book','aria-label':'Find a book',value:query,oninput:e=>{query=e.target.value.trim().toLowerCase();for(const el of root.querySelectorAll('.book'))el.classList.toggle('dim',!hit(find(el.dataset.id)))}});
+  const search=h('input',{type:'search',placeholder:'Find a book','aria-label':'Find a book',value:query,oninput:e=>{query=e.target.value.trim().toLowerCase();for(const el of root.querySelectorAll('.book'))el.classList.toggle('dim',find(el.dataset.id).obj?!!query:!hit(find(el.dataset.id)))}});
   root.replaceChildren(h('main',{class:'wrap'},
     h('div',{class:'top'},h('div',{},h('h1',{},D.name),h('p',{},editing?'Drag books to arrange them. Open one to change its details.':'Pick books up, shuffle them along their shelf, and open one to borrow it. '+'Your rearranging stays in your own browser.'),!editing&&D.area&&h('p',{class:'who'},h('strong',{},`Borrowing is for ${D.area} only.`),' Anyone can recommend a book, no matter how far away.')),
       h('div',{class:'tools'},search,!editing&&h('button',{class:'btn',onclick:recommend},'Recommend a book'))),
     h('div',{class:'case'},D.shelves.map(s=>h('section',{'aria-label':s.name},
       h('header',{},h('h2',{},s.name),editing&&h('button',{onclick:()=>shelfForm(s)},'Edit shelf')),
       h('div',{class:'row','data-shelf':s.id},pos[s.id].map(id=>spine(find(id))))))),
-    h('div',{class:'foot'},h('span',{},'On a keyboard: space picks a book up, arrows move it, space puts it down.'),!editing&&h('button',{class:'link',id:'reset',hidden:!moved(),onclick:()=>{pos={};tidy();save();draw();say('Books put back.')}},'Put everything back'),!editing&&location.protocol==='file:'&&h('button',{class:'link',onclick:()=>{location.hash='edit'}},'Edit library'))),
+    h('div',{class:'foot'},!editing&&h('button',{class:'link',id:'reset',hidden:!changed(),onclick:()=>{pos={};poses={};store.del('plant');tidy();save();draw();say('Books put back.')}},'Put everything back'),!editing&&location.protocol==='file:'&&h('button',{class:'link',onclick:()=>{location.hash='edit'}},'Edit library'))),
     editing?h('div',{class:'edit'},h('p',{},h('strong',{},'You’re editing. '),'Changes stay in this browser until you download the page and upload it to your site.'),
-      h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
+      h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>objForm()},'Add an object'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
       h('button',{class:'btn quiet',onclick:settings},'Settings'),store.get('draft')?.d&&h('button',{class:'btn quiet',onclick:oldDraft},'Bring in earlier changes'),h('button',{class:'btn quiet',onclick:()=>{location.hash=''}},'See it as a visitor'),h('button',{class:'btn',onclick:download},'Download page')):'');
-  fit();
+  root.querySelectorAll('.case .row').forEach(arrange);fit();
 }
-document.fonts&&document.fonts.addEventListener('loadingdone',fit);
+document.fonts&&document.fonts.addEventListener('loadingdone',()=>fit());
 
 /* ---------- picking up and reshelving ---------- */
 const books=row=>[...row.querySelectorAll('.book')];
@@ -178,19 +346,49 @@ const readPos=()=>{for(const r of root.querySelectorAll('.row'))pos[r.dataset.sh
 function place(el,row,before){
   if(el.parentNode===row&&(before===el||el.nextElementSibling===before))return;
   const all=calm?[]:[...new Set([...books(el.parentNode),...books(row)])].filter(b=>b!==el),was=all.map(b=>b.getBoundingClientRect());
-  row.insertBefore(el,before);
+  const from=el.parentNode;row.insertBefore(el,before);arrange(row);if(from!==row)arrange(from);
   all.forEach((b,i)=>{b.getAnimations().forEach(a=>a.id==='slide'&&a.cancel());const n=b.getBoundingClientRect(),x=was[i].left-n.left,y=was[i].top-n.top;if(x||y)b.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:150,easing:'ease-out'}).id='slide'});
+}
+/* Turn a book: standing, leaning, lying flat or facing out. Its element stays the same, so a drag can go on. */
+function setPose(el,pose){
+  const b=find(el.dataset.id);if(b.obj||poseOf(b)===pose)return;
+  if(editing)b.pose=pose;else if((b.pose||'')===pose)delete poses[b.id];else poses[b.id]=pose;
+  const n=spine(b),keep=['gap','held'].filter(c=>el.classList.contains(c));
+  el.className=n.className;el.classList.add(...keep);el.style.cssText=n.style.cssText;el.replaceChildren(...n.childNodes);
+  arrange(el.parentNode);fit(el);
+}
+const body=el=>el.querySelector('.spine,.front,.art');
+const swing=(el,from,origin,ms=260,easing='cubic-bezier(.3,1.4,.5,1)')=>{if(calm||!el)return;const x=body(el);x.animate([{transform:`rotate(${from}deg)`,transformOrigin:origin},{transform:'none',transformOrigin:origin}],{duration:ms,easing})};
+const turned=el=>el.classList.contains('flat')?'':'flat';
+/* Turn the book in hand and keep it centred under the pointer. */
+function turnHeld(pose){
+  setPose(g.el,pose);const f=pose==='flat',c=g.ghost;
+  c.className=g.el.className+' ghost';c.classList.remove('gap','stacked');c.style.cssText=g.el.style.cssText;c.style.removeProperty('--up');c.innerHTML=g.el.innerHTML;
+  const h=parseFloat(c.style.getPropertyValue('--h')),box=body(c);
+  g.dx=box.offsetLeft+box.offsetWidth/2;g.dy=box.offsetTop+h/2;swing(c,f?-90:90,'50% 50%');
+}
+function turnByHand(){if(!g||!g.ghost||find(g.el.dataset.id).obj)return;g.byHand=true;turnHeld(turned(g.el));say(g.el.classList.contains('flat')?'Lying flat.':'Standing up.')}
+/* After a book lands: neighbours wobble, and a leaning book with nothing to lean on falls over. */
+function settle(el){
+  const near=[el.previousElementSibling,el.nextElementSibling].filter(n=>n&&n.offsetTop===el.offsetTop);
+  near.forEach(n=>{if(find(n.dataset.id).obj==='cat')return once(n,'awake',2000);if(!n.classList.contains('flat')&&!n.classList.contains('ontop'))swing(n,n===el.previousElementSibling?-3:3,'50% 100%',420,'cubic-bezier(.3,2.2,.5,1)')});
+  for(const row of root.querySelectorAll('.case .row'))for(const b of books(row)){
+    const p=b.previousElementSibling;if(!b.classList.contains('lean')||!p||p.offsetTop!==b.offsetTop)continue;
+    if(p.classList.contains('obj')||p.classList.contains('flat')){setPose(b,'flat');swing(b,-84,'0% 100%',520,'cubic-bezier(.55,0,.85,.4)')}
+  }
 }
 let g=null,quiet=0;
 root.addEventListener('pointerdown',e=>{
-  const el=e.target.closest('.case .book');if(!el||e.button||g)return;
-  g={el,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',home:[el.parentNode,el.nextElementSibling]};
+  const el=e.target.closest('.case .book');if(g&&g.ghost&&e.pointerId!==g.id){e.preventDefault();return turnByHand()}
+  if(!el||e.button||g)return;
+  g={el,id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',home:[el.parentNode,el.nextElementSibling],pose:find(el.dataset.id).obj?'':poseOf(find(el.dataset.id))};
   if(g.touch)g.timer=setTimeout(lift,230);
 });
 function lift(){
   if(!g||g.ghost)return;
-  const r=g.el.getBoundingClientRect();g.dx=g.sx-r.left;g.dy=g.sy-r.top;g.tilt=0;
+  const r=g.el.getBoundingClientRect();g.dx=g.sx-r.left;g.dy=g.sy-r.top;g.tilt=0;g.can=find(g.el.dataset.id).obj==='can';
   g.ghost=g.el.cloneNode(true);g.ghost.classList.add('ghost');g.ghost.setAttribute('aria-hidden','true');g.ghost.removeAttribute('data-id');
+  g.dy+=parseFloat(g.ghost.style.getPropertyValue('--up'))||0;g.ghost.style.removeProperty('--up');
   document.body.append(g.ghost);g.el.classList.add('gap');document.body.classList.add('drag');
   if(g.touch&&navigator.vibrate)try{navigator.vibrate(12)}catch{}
   tick();
@@ -198,18 +396,31 @@ function lift(){
 function tick(){
   if(!g||!g.ghost)return;
   const vx=g.x-(g.px??g.x);g.px=g.x;
-  g.tilt+=((calm?0:Math.max(-14,Math.min(14,vx*1.3)))-g.tilt)*.18;
+  const pouring=g.can&&pour();
+  g.tilt+=((pouring?-34:calm?0:Math.max(-14,Math.min(14,vx*1.3)))-g.tilt)*.18;
   g.ghost.style.transformOrigin=`${g.dx}px ${g.dy}px`;
   g.ghost.style.transform=`translate(${g.x-g.dx}px,${g.y-g.dy-8}px) rotate(${g.tilt}deg)`;
   const m=70,s=g.y<m?g.y-m:g.y>innerHeight-m?g.y-innerHeight+m:0;if(s)scrollBy(0,s*.22);
-  aim();g.raf=requestAnimationFrame(tick);
+  if(!pouring)aim();g.raf=requestAnimationFrame(tick);
 }
 function aim(){
   let row=g.home[0],best=1e9;if(editing)for(const r of root.querySelectorAll('.case .row')){const q=r.getBoundingClientRect(),d=g.y<q.top?q.top-g.y:g.y>q.bottom?g.y-q.bottom:0;if(d<best){best=d;row=r}}
   for(const r of root.querySelectorAll('.row.over'))if(r!==row)r.classList.remove('over');row.classList.add('over');
   const q=row.getBoundingClientRect(),x=g.x-q.left,y=Math.max(0,Math.min(q.height-1,g.y-q.top));
   let before=null;
-  for(const b of books(row)){if(b===g.el)continue;if(b.offsetTop>y||(y<b.offsetTop+b.offsetHeight&&x<b.offsetLeft+b.offsetWidth/2)){before=b;break}}
+  const rest=books(row).filter(b=>b!==g.el),obj=g.el.classList.contains('obj'),num=(b,k)=>parseFloat(b.style.getPropertyValue(k))||0;
+  const over=rest.find(b=>!b.classList.contains('ontop')&&x>=b.offsetLeft&&x<b.offsetLeft+b.offsetWidth&&y>=b.offsetTop&&y<b.offsetTop+b.offsetHeight);
+  if(over&&!g.byHand&&!obj){
+    if(over.classList.contains('flat')&&!g.el.matches('.flat,.face'))turnHeld('flat');
+    else if(g.el.classList.contains('flat')&&!over.matches('.flat,.obj'))turnHeld('');
+  }
+  if(over&&over.classList.contains('flat')&&(obj||g.el.classList.contains('flat'))){
+    /* over a stack: height decides between which books this one slides in */
+    const pile=rest.filter(b=>b.classList.contains('flat')&&b.offsetLeft===over.offsetLeft&&b.offsetTop===over.offsetTop),up=over.offsetTop+over.offsetHeight-16-y,mine=g.el.classList.contains('stacked')||g.el.offsetLeft===over.offsetLeft?num(g.el,'--h'):0;
+    before=(!obj&&pile.find(b=>num(b,'--up')-(num(b,'--up')>num(g.el,'--up')?mine:0)+num(b,'--h')/2>up))||rest[rest.indexOf(pile.at(-1))+1]||null;
+    return place(g.el,row,before);
+  }
+  for(const b of rest){if(b.offsetTop>y||(y<b.offsetTop+b.offsetHeight&&x<b.offsetLeft+b.offsetWidth/2)){before=b;break}}
   place(g.el,row,before);
 }
 addEventListener('pointermove',e=>{
@@ -219,25 +430,29 @@ addEventListener('pointermove',e=>{
 function drop(cancel){
   if(!g)return;clearTimeout(g.timer);const d=g;g=null;if(!d.ghost)return;
   cancelAnimationFrame(d.raf);quiet=Date.now()+350;
-  if(cancel)place(d.el,...d.home);
+  if(d.wet)cancel=true;/* after watering, the can goes back where it was */
+  if(cancel){if(!d.can)setPose(d.el,d.pose);place(d.el,...d.home)}
   document.body.classList.remove('drag');root.querySelectorAll('.over').forEach(r=>r.classList.remove('over'));
-  const r=d.el.getBoundingClientRect(),end=()=>{d.ghost.remove();d.el.classList.remove('gap')};
+  const q=d.el.getBoundingClientRect(),r={left:q.left,top:q.top-(parseFloat(d.el.style.getPropertyValue('--up'))||0)};let ended=false;const end=()=>{if(ended)return;ended=true;d.ghost.remove();d.el.classList.remove('gap');if(!cancel){settle(d.el);readPos();save()}};
   if(calm)end();else{const a=d.ghost.animate([{transform:d.ghost.style.transform},{transform:`translate(${r.left}px,${r.top-10}px)`,offset:.75},{transform:`translate(${r.left}px,${r.top}px)`}],{duration:210,easing:'ease-out',fill:'forwards'});a.onfinish=end;setTimeout(end,400)}
   if(!cancel){readPos();save()}
 }
+addEventListener('keydown',e=>{if(g&&g.ghost&&e.key.toLowerCase()==='r'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();turnByHand()}});
+let wheeled=0;addEventListener('wheel',e=>{if(!g||!g.ghost)return;e.preventDefault();if(Date.now()-wheeled>450)turnByHand();wheeled=Date.now()},{passive:false});
 addEventListener('pointerup',e=>{if(g&&e.pointerId===g.id)drop(false)});
 addEventListener('pointercancel',e=>{if(g&&e.pointerId===g.id)drop(true)});
 addEventListener('touchmove',e=>{if(g&&g.ghost)e.preventDefault()},{passive:false});
 root.addEventListener('contextmenu',e=>{if(g&&g.touch)e.preventDefault()});
 root.addEventListener('dragstart',e=>e.preventDefault());
-root.addEventListener('click',e=>{const el=e.target.closest('.case .book');if(!el||Date.now()<quiet||held)return;show(find(el.dataset.id))});
+root.addEventListener('click',e=>{const el=e.target.closest('.case .book');if(!el||Date.now()<quiet||held)return;const b=find(el.dataset.id);b.obj&&!editing?poke(b,!e.detail):!editing&&EGG[b.egg]?EGG[b.egg](b):show(b)});
 
 let held=null;
 root.addEventListener('keydown',e=>{
   const el=e.target.closest('.case .book');if(!el)return;const b=find(el.dataset.id),rows=[...root.querySelectorAll('.case .row')];
   const where=()=>`${shelfOf(el.parentNode.dataset.shelf).name}, place ${books(el.parentNode).indexOf(el)+1} of ${books(el.parentNode).length}`;
-  if(e.key===' '||(held&&e.key==='Enter')){e.preventDefault();if(held){held=null;el.classList.remove('held');readPos();save();say(`${b.t} put down. ${where()}.`)}else{held={el,home:[el.parentNode,el.nextElementSibling]};el.classList.add('held');say(`${b.t} picked up. ${where()}. Arrow keys move it.`)}return}
-  if(e.key==='Escape'&&held){const k=held;held=null;el.classList.remove('held');place(el,...k.home);el.focus();say('Put back.');return}
+  if(e.key===' '||(held&&e.key==='Enter')){e.preventDefault();if(held){held=null;el.classList.remove('held');settle(el);readPos();save();say(`${b.t} put down. ${where()}.`)}else{held={el,pose:b.obj?'':poseOf(b),home:[el.parentNode,el.nextElementSibling]};el.classList.add('held');say(`${b.t} picked up. ${where()}. Arrow keys move it.`)}return}
+  if(e.key==='Escape'&&held){const k=held;held=null;el.classList.remove('held');setPose(el,k.pose);place(el,...k.home);el.focus();say('Put back.');return}
+  if(held&&!b.obj&&e.key.toLowerCase()==='r'){e.preventDefault();setPose(el,turned(el));say(el.classList.contains('flat')?'Lying flat.':'Standing up.');return}
   if(!/^Arrow/.test(e.key))return;e.preventDefault();
   const row=el.parentNode,step={ArrowUp:-1,ArrowDown:1}[e.key];
   if(step){const to=rows[rows.indexOf(row)+step];if(!to)return;if(held&&!editing)return say('Books stay on their own shelf.');const t=books(to)[Math.min(books(row).indexOf(el),books(to).length-1)]||null;if(held)place(el,to,t);else return t&&t.focus()}
@@ -253,10 +468,11 @@ function modal(label,...kids){const d=h('dialog',{'aria-label':label,onclose:()=
 const field=(name,input)=>h('label',{},name,input);
 const pick=(opts,v)=>{const s=h('select',{},opts.map(o=>h('option',{value:o[0]},o[1])));s.value=v??'';return s};
 function show(b){
+  if(b.obj)return objForm(b);
   if(editing)return bookForm(b);
   const l=look(b),own=shelfOf(b.shelf)?.kind==='have',sent=mine.includes(b),facts=[];
   if(b.status)facts.push(['Status',b.status==='Reading'?'Reading now':b.status]);if(b.g)facts.push(['Genre',b.g]);if(b.rating)facts.push(['Rating',`${b.rating} out of 5`]);if(b.by)facts.push(['Recommended by',b.by]);
-  const d=modal(b.t,h('div',{class:'pull'},h('div',{class:`cover f${l.f}${b.t.length>42?' long':''}`,style:vars(l)},h('strong',{},b.t),h('span',{},b.a)),
+  const d=modal(b.t,h('div',{class:'pull'},h('div',{class:`cover f${l.f}${b.t.split(/: /)[0].length>42?' long':''}`,style:vars(l)},h('strong',{},b.t.split(/: /)[0]),h('span',{},b.a)),
     h('div',{class:'info'},h('h2',{},b.t),b.a&&h('p',{},b.a),facts.length?h('dl',{},facts.map(f=>[h('dt',{},f[0]),h('dd',{},f[1])])):null,b.note&&h('p',{class:'note'},b.note),
       sent&&h('p',{class:'hint'},'You recommended this. Only you see it here until Saron adds it.'),b.lent&&h('p',{},'Someone has this one right now. You can still ask for it next.'),
       h('div',{class:'acts'},!sent&&h('button',{class:'btn',onclick:()=>{d.close();request(b,own)}},own?(b.lent?'Ask for it next':'Ask to borrow'):'Offer to lend it'),
@@ -280,6 +496,86 @@ function sender(title,intro,fields,name,compose,after){
   const d=modal(title,form);
   async function copy(m){try{await navigator.clipboard.writeText(m.b);out.replaceChildren(h('p',{},'Copied. Now paste it in a message to Saron.'))}catch{const t=h('textarea',{readonly:true,'aria-label':'Message'});t.value=m.b;out.replaceChildren('Copy this and send it to Saron:',t);t.select()}}
 }
+/* ---------- hidden surprises ---------- */
+/* A book with an "egg" opens a scene. The scene always links back to the ordinary details, so it can still be borrowed. */
+const play=(el,frames,ms,o={})=>calm?Promise.resolve():el.animate(frames,{duration:ms,fill:'both',easing:'ease-in-out',...o}).finished.catch(()=>{});
+function scene(b,name,kids,shut,clean){
+  let going=false;
+  const bye=async then=>{if(going)return;going=true;if(!calm)await shut();d.close();then&&then()};
+  const d=modal(name,...kids,h('div',{class:'egg-bar'},h('button',{type:'button',onclick:()=>bye(()=>show(b))},'About this book'),h('button',{type:'button',onclick:()=>bye()},'Close')));
+  d.classList.add('egg');d.addEventListener('cancel',e=>{e.preventDefault();bye()});d.addEventListener('wheel',e=>e.preventDefault(),{passive:false});if(clean)d.addEventListener('close',clean);
+  d.tabIndex=-1;if(!d.querySelector('.climb'))d.focus();
+  return d;
+}
+const awayCat=()=>{const c=[...root.querySelectorAll('.case .cat')];c.forEach(x=>x.style.visibility='hidden');return()=>root.querySelectorAll('.case .cat').forEach(x=>x.style.visibility='')};
+const EGG={
+  sky(b){
+    const P=[[50,0],[50,33],[0,33],[100,33],[50,66],[50,100]],E=[[0,1],[1,2],[1,3],[1,4],[4,5]],on=new Set();
+    const cv=h('canvas',{'aria-hidden':'true'}),figure=h('div',{class:'stars'}),status=h('div',{class:'sr',role:'status'}),sky=h('div',{class:'scene sky'},cv,figure,h('p',{class:'verse'},'The heavens declare the glory of God.',h('small',{},'Psalm 19:1')),status);
+    figure.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${E.map(([i,j])=>`<line pathLength="1" x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}"/>`).join('')}</svg>`;
+    const lines=[...figure.querySelectorAll('line')];let shoot=[];
+    P.forEach(([x,y],i)=>figure.append(h('button',{type:'button',class:'star',style:{left:x+'%',top:y+'%'},'aria-label':`Bright star ${i+1} of ${P.length}`,onclick:e=>{
+      if(on.has(i))return;on.add(i);e.currentTarget.classList.add('on');E.forEach(([p,q],k)=>on.has(p)&&on.has(q)&&lines[k].classList.add('on'));
+      if(on.size===P.length){sky.classList.add('done');status.textContent='The stars form a cross. The heavens declare the glory of God. Psalm 19:1';for(let k=0;k<5;k++)shoot.push({t:-k*.5-.4,x:.1+Math.random()*.6,y:Math.random()*.3})}
+    }})));
+    const l=look(b),tome=h('div',{class:'tome','aria-hidden':'true',style:{'--c':l.c,'--t':l.t}},h('i'),h('b',{},b.t)),R='150vmax';
+    const d=scene(b,b.t,[sky,tome],()=>play(sky,[{clipPath:`circle(${R} at 50% 50%)`},{clipPath:'circle(0 at 50% 50%)'}],650));
+    if(calm)tome.remove();else{
+      play(tome,[{transform:'scale(.35)',opacity:0},{transform:'none',opacity:1}],320,{easing:'ease-out'});play(tome.lastChild,[{transform:'rotateY(0)'},{transform:'rotateY(-168deg)'}],900,{delay:300});
+      play(sky,[{clipPath:'circle(0 at 50% 50%)'},{clipPath:'circle(90px at 50% 50%)',offset:.3},{clipPath:`circle(${R} at 50% 50%)`}],1900,{delay:650});sky.style.zIndex=1;play(tome,[{opacity:1},{opacity:0}],500,{delay:1500}).then(()=>tome.remove());
+    }
+    const S=Array.from({length:320},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()**3*1.8,p:Math.random()*7,s:.5+Math.random()*1.6,z:.2+Math.random()*.8,c:['#fff','#cfdcff','#ffe9c4'][Math.random()*3|0]}));
+    let mx=0,my=0,cx=0,cy=0;sky.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+    const c=cv.getContext('2d');let last=0;
+    (function frame(t){
+      if(!d.isConnected)return;const w=innerWidth,H=innerHeight,q=Math.min(2,devicePixelRatio||1);if(cv.width!==(w*q|0)||cv.height!==(H*q|0)){cv.width=w*q;cv.height=H*q}
+      c.setTransform(q,0,0,q,0,0);c.clearRect(0,0,w,H);cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+      for(const s of S){c.globalAlpha=calm?.8:.45+.5*Math.sin(t/1000*s.s+s.p)**2;c.fillStyle=s.c;c.beginPath();c.arc(((s.x+(calm?0:t/9e5*s.z))%1)*w-cx*60*s.z,s.y*H-cy*60*s.z,s.r,0,7);c.fill()}
+      for(const m of shoot){m.t+=dt;if(m.t<0||m.t>1)continue;const x=(m.x+m.t*.35)*w,y=(m.y+m.t*.3)*H,g2=c.createLinearGradient(x,y,x-90,y-60);g2.addColorStop(0,'#fff');g2.addColorStop(1,'transparent');c.globalAlpha=Math.sin(m.t*Math.PI);c.strokeStyle=g2;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x-90,y-60);c.stroke()}
+      c.globalAlpha=1;figure.style.transform=`translate(${-cx*24}px,${-cy*24}px)`;if(!calm||t<500)requestAnimationFrame(frame);
+    })(0);
+  },
+  steps(b){
+    const N=['Renunciation','Detachment','Exile','Obedience','Repentance','Remembrance of death','Joyful mourning','Freedom from anger','Letting go of grudges','Not slandering','Silence','Honesty','Diligence','Fasting','Chastity','Generosity','Poverty','Awareness','Prayer with others','Watchfulness','Courage','Modesty','Against pride','Meekness','Humility','Discernment','Stillness','Prayer','Dispassion','Faith, hope and love'],G=62,B=112;
+    let n=0;const status=h('div',{class:'sr',role:'status'}),rungs=N.map((t,i)=>h('div',{class:'rung',style:{bottom:B+(i+1)*G-14+'px'}},h('span',{},h('b',{},String(i+1)),t)));
+    const rails=h('div',{class:'rails',style:{height:30*G+30+'px'}}),cat=h('div',{class:'climber'}),gate=h('div',{class:'gate',style:{bottom:B+30*G+62+'px'}}),book=h('div',{class:'openbook'}),l=look(b);
+    cat.innerHTML='<svg viewBox="0 0 72 92"><path d="M46 78c22 6 24-12 18-24" fill="none" stroke="#c9721f" stroke-width="8" stroke-linecap="round"/><path d="M18 34L8 8M54 40l8-20" stroke="#e39240" stroke-width="10" stroke-linecap="round"/><ellipse cx="36" cy="62" rx="21" ry="27" fill="#d9822b"/><path d="M24 54q12 6 24 0M23 65q13 6 26 0M26 76q10 5 20 0" fill="none" stroke="#b5601a" stroke-width="4" stroke-linecap="round"/><path d="M20 26L18 5l15 10zM39 15L54 5l-2 21z" fill="#e39240"/><ellipse cx="36" cy="28" rx="19" ry="16" fill="#e99a48"/><path d="M30 14v7M36 13v8M42 14v7" stroke="#b5601a" stroke-width="3" stroke-linecap="round"/><ellipse cx="25" cy="88" rx="8" ry="5" fill="#fbe6c8"/><ellipse cx="47" cy="88" rx="8" ry="5" fill="#fbe6c8"/></svg>';
+    gate.innerHTML=`<svg viewBox="0 0 220 250"><g class="rays">${Array.from({length:12},(_,i)=>`<path d="M110 130L96-90h28z" fill="#fff" opacity=".45" transform="rotate(${i*30} 110 130)"/>`).join('')}</g><path d="M14 250V110a96 96 0 0 1 192 0V250z" fill="#d3a24c"/><path d="M30 250V112a80 80 0 0 1 160 0V250z" fill="#fffdf2"/><g class="leaf-l"><path d="M30 250V112a80 80 0 0 1 80-80V250z" fill="#b98a4e"/><path d="M46 236V120a62 62 0 0 1 48-60V236z" fill="none" stroke="#8a5f2c" stroke-width="3"/><circle cx="99" cy="156" r="5" fill="#fff0b8"/></g><g class="leaf-r"><path d="M190 250V112a80 80 0 0 0-80-80V250z" fill="#b98a4e"/><path d="M174 236V120a62 62 0 0 0-48-60V236z" fill="none" stroke="#8a5f2c" stroke-width="3"/><circle cx="121" cy="156" r="5" fill="#fff0b8"/></g><path d="M106-22h8v12h12v8h-12v18h-8V-2H94v-8h12z" fill="#d3a24c"/></svg>`;
+    book.innerHTML=`<svg viewBox="0 0 240 80" width="240" height="80"><path d="M0 26q60-22 120 4q60-26 120-4v48q-60-18-120 4q-60-22-120-4z" fill="${l.c}"/><path d="M8 20q56-20 112 6v46q-56-22-112-4z" fill="#fffaf0"/><path d="M232 20q-56-20-112 6v46q56-22 112-4z" fill="#f3e7d0"/></svg>`;
+    const world=h('div',{class:'world','aria-hidden':'true'},[[-330,9,150],[150,12,190],[-250,16,210],[190,20,150],[-360,24,230],[170,27,220]].map(([x,s,w])=>h('div',{class:'cloud',style:{left:x+'px',bottom:B+s*G+'px',width:w+'px'}})),gate,rails,rungs,book,cat);
+    const sc=h('div',{class:'scene ladder'},world,h('p',{class:'verse'},'And the greatest of these is love.',h('small',{},'1 Corinthians 13:13')),h('button',{type:'button',class:'climb',autofocus:true,'aria-label':'Climb one step. The down arrow goes back.',onclick:()=>go(1)}),status);
+    const go=k=>{const to=Math.max(0,Math.min(30,n+k));if(to===n)return;n=to;put()};
+    const put=()=>{cat.style.bottom=B+n*G-(n?52:20)+'px';cat.classList.toggle('odd',n%2===1);rungs.forEach((r,i)=>r.classList.toggle('now',i+1===n));world.style.transform=`translateY(${Math.max(0,B+n*G-innerHeight*.34)}px)`;sc.style.backgroundPosition=`0 ${100-n/30*100}%`;sc.classList.toggle('done',n===30);if(n)status.textContent=`Step ${n}: ${N[n-1]}.${n===30?' The gate opens. And the greatest of these is love. 1 Corinthians 13:13':''}`};
+    const back=awayCat();
+    const d=scene(b,b.t,[sc],()=>play(sc,[{opacity:1},{opacity:0}],350),()=>{back();removeEventListener('resize',put)});put();addEventListener('resize',put);
+    let w=0;d.addEventListener('wheel',e=>{if(Date.now()-w>130&&Math.abs(e.deltaY)>3){w=Date.now();go(e.deltaY<0?1:-1)}});
+    d.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();go(e.key==='ArrowUp'?1:-1)}});
+    play(sc,[{opacity:0},{opacity:1}],350);play(rails,[{transform:'scaleY(0)'},{transform:'none'}],1100,{delay:250,easing:'cubic-bezier(.3,1.2,.5,1)'});rungs.slice(0,14).forEach((r,i)=>play(r,[{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'none'}],220,{delay:350+i*45,fill:'backwards'}));
+  },
+  async door(b){
+    const el=root.querySelector(`[data-id="${b.id}"]`),box=root.querySelector('.case');if(el.dataset.busy)return;el.dataset.busy=1;
+    await play(body(el),[{transform:'none',transformOrigin:'0 100%'},{transform:'rotate(-13deg)',transformOrigin:'0 100%'}],420);
+    const r=box.getBoundingClientRect(),clip=`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`,door=box.cloneNode(true),room=h('div',{class:'scene room'});
+    door.classList.add('door');door.setAttribute('aria-hidden','true');door.inert=true;Object.assign(door.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transformOrigin:`0 ${innerHeight/2-r.top}px`});
+    room.innerHTML=ROOM();const back=awayCat();box.style.visibility='hidden';
+    const swingDoor=o=>play(door,[{transform:'perspective(1600px) rotateY(0)'},{transform:'perspective(1600px) rotateY(-100deg)'}],1500,o),widen=o=>play(room,[{clipPath:clip},{clipPath:'inset(0px 0px 0px 0px)'}],700,o);
+    const d=scene(b,'The hidden reading room',[room,door],async()=>{door.style.display='';widen({direction:'reverse'});await swingDoor({direction:'reverse',duration:1000})},()=>{back();box.style.visibility='';delete el.dataset.busy;body(el).getAnimations().forEach(a=>a.cancel())});
+    const act=t=>{const a=t.closest('[data-act]');if(!a)return;if(a.dataset.act==='cat')once(a,'poke',1800);else a.setAttribute('aria-pressed',String(!a.classList.toggle('off')))};
+    room.addEventListener('click',e=>act(e.target));room.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e.target)}});
+    if(calm)door.style.display='none';else{widen({delay:900});await swingDoor();door.style.display='none'}
+  }
+};
+const ROOM=()=>`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="roomglow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffb75a" stop-opacity="0"/></radialGradient><linearGradient id="roombeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".4"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="800" fill="#46573f"/>${Array.from({length:20},(_,i)=>`<path d="M${i*62+20} 0V440" stroke="#3e4e38" stroke-width="16"/>`).join('')}<path d="M0 430h1200v140H0z" fill="#5a3e2b"/><path d="M0 424h1200v12H0z" fill="#7a5538"/>${Array.from({length:10},(_,i)=>`<path d="M${i*122+10} 456h100v88h-100z" fill="none" stroke="#4a3122" stroke-width="5"/>`).join('')}<path d="M0 560h1200v240H0z" fill="#7d5434"/><path d="M0 556h1200v10H0zM0 610h1200M0 668h1200M0 734h1200" fill="#4a3122" stroke="#6b4528" stroke-width="4"/>
+<path d="M130 372V170a100 100 0 0 1 200 0v202z" fill="#7a5538"/><path d="M144 358V172a86 86 0 0 1 172 0v186z" fill="#1d2550"/><circle cx="270" cy="160" r="24" fill="#fff0c8"/><circle cx="260" cy="154" r="22" fill="#1d2550"/><g fill="#fff">${[[170,180],[200,130],[190,240],[240,220],[290,250],[215,300],[285,310],[165,320]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join('')}</g><path d="M230 86v272M144 230h172" stroke="#7a5538" stroke-width="7"/><path d="M118 366h224v14H118z" fill="#8f6644"/><path d="M122 100q-34 130-6 270h40q-30-140 12-262zM338 100q34 130 6 270h-40q30-140-12-262z" fill="#a8552c"/>
+<path d="M905 316h250v254H905z" fill="#8f4b34"/><path d="M905 350h250M905 384h250M905 418h250M905 452h250M905 486h250M905 520h250" stroke="#7a3d29" stroke-width="3"/><path d="M885 298h290v24H885z" fill="#7a5538"/><path d="M950 570V440a80 80 0 0 1 160 0v130z" fill="#1c120c"/><circle cx="1030" cy="520" r="210" fill="url(#roomglow)"/><g><path class="fire" d="M1030 556c-42-22-26-62-4-100c10 30 24 26 26 50c10-8 8-20 6-28c26 34 18 66-28 78z" fill="#ee8a34"/><path class="fire" d="M1030 556c-22-12-16-34 0-58c14 24 22 44 0 58z" fill="#ffe08a"/></g><path d="M978 552l100 12M1080 550l-98 14" stroke="#5a3823" stroke-width="13" stroke-linecap="round"/><g transform="translate(918 184) scale(.8)">${OBJ.cross.svg()}</g><g transform="translate(1086 205) scale(.8)">${OBJ.candle.svg()}</g>
+<path d="M516 104h168v120H516z" fill="#c99a4e"/><path d="M528 116h144v96H528z" fill="#fffaf0"/><text x="600" y="162" text-anchor="middle" font-size="25" font-weight="700" fill="#a8552c">Stay</text><text x="600" y="192" text-anchor="middle" font-size="25" font-weight="700" fill="#a8552c">a while</text>
+<ellipse cx="600" cy="706" rx="350" ry="68" fill="#8a3b2a"/><ellipse cx="600" cy="706" rx="316" ry="56" fill="none" stroke="#e0b566" stroke-width="5" stroke-dasharray="16 9"/><ellipse cx="600" cy="706" rx="250" ry="40" fill="#a04a34"/>
+<g transform="translate(256 596)"><path d="M0 62h118v24H0z" fill="#3e4a5e"/><path d="M8 38h100v24H8z" fill="#c99a4e"/><path d="M2 16h108v22H2z" fill="#4f6b4a"/><path d="M14-4h88v20H14z" fill="#efe6d6"/></g>
+<g data-act="lamp" role="button" tabindex="0" aria-label="Reading lamp" aria-pressed="true"><path d="M400 300L300 690h260L450 300z" fill="url(#roombeam)" class="lampglow"/><circle cx="425" cy="300" r="210" fill="url(#roomglow)" class="lampglow" pointer-events="none"/><path d="M421 320h8v360h-8z" fill="#8a6a35"/><path d="M388 676h74v10h-74z" fill="#8a6a35"/><path class="shade" d="M398 246h54l24 76H374z" fill="#ffe2a0"/></g>
+<path d="M470 640l-8 50h16l10-50zM730 640l8 50h-16l-10-50z" fill="#4a3122"/><path d="M462 610V360q0-84 138-84t138 84v250z" fill="#3e5a66"/><path d="M486 560V372q0-70 114-70t114 70v188z" fill="#4b6b78"/><g fill="#35505b"><circle cx="560" cy="372" r="5"/><circle cx="640" cy="372" r="5"/><circle cx="600" cy="420" r="5"/></g><path d="M480 548h240v96H480z" fill="#3e5a66"/><path d="M474 540q126-22 252 0v44H474z" fill="#5a7d8b"/><path d="M432 500q0-32 32-32t32 32v150h-64zM704 500q0-32 32-32t32 32v150h-64z" fill="#466470"/>
+<g data-act="cat" role="button" tabindex="0" aria-label="Sleeping cat. Press Enter to pet it" transform="translate(497 432)">${OBJ.cat.svg()}</g>
+<path d="M786 588h112v12H786zM836 600h12v84h-12zM808 682h68v9h-68z" fill="#7a5538"/><g transform="translate(806 494) scale(.8)">${OBJ.coffee.svg()}</g></svg>`;
+
 function request(b,own){
   const name=h('input',{required:true,autocomplete:'name'}),msg=h('textarea',{});
   sender(own?`Borrow ${b.t}`:`Lend Saron ${b.t}`,(own&&D.area?`Borrowing is for ${D.area} only. `:'')+(D.email?'This goes straight to Saron’s inbox.':'Copy this request and send it to Saron.'),[field('Your name',name),field('Anything to add? (optional)',msg)],name,
@@ -292,11 +588,17 @@ function recommend(){
     ()=>{const s=D.shelves.find(s=>s.kind==='rec')||D.shelves.find(s=>s.kind==='want')||D.shelves[0];if(!done){done={id:uid(),shelf:s.id};mine.push(done)}Object.assign(done,{t:t.value.trim(),a:a.value.trim(),by:name.value.trim(),note:why.value.trim()});tidy();save();draw()});
 }
 function bookForm(b){
-  const t=h('input',{required:true,value:b?.t||''}),a=h('input',{value:b?.a||''}),s=pick(D.shelves.map(s=>[s.id,s.name]),b?.shelf||D.shelves[0].id),st=pick([['','Not set'],['Unread','Unread'],['Reading','Reading'],['Read','Read']],b?.status||''),r=pick([['','None'],...[5,4,3,2,1].map(n=>[n,n+' out of 5'])],b?.rating||''),g_=h('input',{value:b?.g||''}),by=h('input',{value:b?.by||''}),n=h('textarea',{value:b?.note||''}),lent=h('input',{type:'checkbox'});lent.checked=!!b?.lent;
+  const t=h('input',{required:true,value:b?.t||''}),a=h('input',{value:b?.a||''}),s=pick(D.shelves.map(s=>[s.id,s.name]),b?.shelf||D.shelves[0].id),st=pick([['','Not set'],['Unread','Unread'],['Reading','Reading'],['Read','Read']],b?.status||''),r=pick([['','None'],...[5,4,3,2,1].map(n=>[n,n+' out of 5'])],b?.rating||''),g_=h('input',{value:b?.g||''}),by=h('input',{value:b?.by||''}),n=h('textarea',{value:b?.note||''}),ps=pick([['','Standing'],['lean','Leaning on its neighbor'],['flat','Lying flat'],['face','Facing out']],b?.pose||''),lent=h('input',{type:'checkbox'});lent.checked=!!b?.lent;
   const del=h('button',{type:'button',class:'btn quiet',onclick:()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Press again to remove';return}D.books=D.books.filter(x=>x!==b);tidy();save();d.close();draw()}},'Remove book');
-  const d=modal(b?'Edit book':'Add a book',h('form',{class:'form',onsubmit:e=>{e.preventDefault();if(!t.value.trim())return;const o=b||{id:uid()},old=b?.shelf;Object.assign(o,{t:t.value.trim(),a:a.value.trim(),shelf:s.value,status:st.value,rating:+r.value||0,g:g_.value.trim(),by:by.value.trim(),note:n.value.trim(),lent:lent.checked});delete o.ex;if(!b)D.books.push(o);if(b&&old!==s.value)pos[old]=pos[old].filter(i=>i!==b.id);tidy();save();d.close();draw()}},
-    h('h2',{},b?'Edit book':'Add a book'),h('div',{class:'two'},field('Title',t),field('Author',a),field('Shelf',s),field('Status',st),field('Rating',r),field('Genre',g_)),field('Recommended by',by),field('Your note, which friends can read',n),h('label',{class:'check'},lent,'Lent out'),
+  const d=modal(b?'Edit book':'Add a book',h('form',{class:'form',onsubmit:e=>{e.preventDefault();if(!t.value.trim())return;const o=b||{id:uid()},old=b?.shelf;Object.assign(o,{t:t.value.trim(),a:a.value.trim(),shelf:s.value,status:st.value,rating:+r.value||0,pose:ps.value,g:g_.value.trim(),by:by.value.trim(),note:n.value.trim(),lent:lent.checked});delete o.ex;if(!b)D.books.push(o);if(b&&old!==s.value)pos[old]=pos[old].filter(i=>i!==b.id);tidy();save();d.close();draw()}},
+    h('h2',{},b?'Edit book':'Add a book'),h('div',{class:'two'},field('Title',t),field('Author',a),field('Shelf',s),field('Status',st),field('Rating',r),field('Genre',g_)),h('div',{class:'two'},field('Recommended by',by),field('How it sits',ps)),field('Your note, which friends can read',n),h('label',{class:'check'},lent,'Lent out'),
     h('div',{class:'acts'},h('button',{class:'btn'},b?'Save book':'Add book'),b&&del,h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
+}
+function objForm(b){
+  const k=pick(Object.entries(OBJ).map(([i,o])=>[i,o.n]),b?.obj||'monstera'),s=pick(D.shelves.map(s=>[s.id,s.name]),b?.shelf||D.shelves[0].id),name=b?'Edit object':'Add an object';
+  const d=modal(name,h('form',{class:'form',onsubmit:e=>{e.preventDefault();const o=b||{id:uid(),a:''},old=b?.shelf;Object.assign(o,{obj:k.value,t:OBJ[k.value].n,shelf:s.value});if(!b)D.books.push(o);else if(old!==s.value)pos[old]=pos[old].filter(i=>i!==b.id);tidy();save();d.close();draw()}},
+    h('h2',{},name),field('Object',k),field('Shelf',s),
+    h('div',{class:'acts'},h('button',{class:'btn'},b?'Save object':'Add object'),b&&h('button',{type:'button',class:'btn quiet',onclick:()=>{D.books=D.books.filter(x=>x!==b);tidy();save();d.close();draw()}},'Remove object'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
 }
 function shelfForm(s){
   const n=h('input',{required:true,value:s?.name||''}),k=pick([['have','Books I own (friends can ask to borrow)'],['want','Books I want (friends can offer to lend)'],['rec','Recommendations from friends']],s?.kind||'have'),err=h('p',{class:'err',role:'alert'});
