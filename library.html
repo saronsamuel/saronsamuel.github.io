@@ -122,6 +122,7 @@ dialog::backdrop{background:#0a1630b8}
 .cover{background:var(--c);color:var(--t);padding:34px 22px 22px 34px;min-height:370px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 12px 0 0 #00000026,inset 14px 0 0 #ffffff26;overflow-wrap:anywhere}
 .cover strong{font-size:1.85rem;line-height:1.08;font-weight:700}.cover.long strong{font-size:1.3rem}.cover span{font:600 1rem/1.3 var(--ui)}
 .info,.form{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.info{justify-content:center}.info .acts{margin-top:0}
 .info h2,.form h2{font-size:1.55rem;line-height:1.15;font-weight:750;letter-spacing:-.015em}
 .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px}.info dt{color:var(--soft)}.info dd{margin:0;font-weight:600}
 .note{white-space:pre-wrap;max-width:60ch}
@@ -472,11 +473,11 @@ function show(b){
   if(b.obj)return objForm(b);
   if(editing)return bookForm(b);
   const l=look(b),own=shelfOf(b.shelf)?.kind==='have',sent=mine.includes(b),facts=[];
-  if(b.status)facts.push(['Status',b.status==='Reading'?'Reading now':b.status]);if(b.g)facts.push(['Genre',b.g]);if(b.rating)facts.push(['Rating',`${b.rating} out of 5`]);if(b.by)facts.push(['Recommended by',b.by]);
+  if(b.status&&!(own&&b.status==='Reading'&&!b.lent))facts.push(['Status',b.status==='Reading'?'Reading now':b.status]);if(b.g)facts.push(['Genre',b.g]);if(b.rating)facts.push(['Rating',`${b.rating} out of 5`]);if(b.by)facts.push(['Recommended by',b.by]);
   const d=modal(b.t,h('div',{class:'pull'},h('div',{class:`cover f${l.f}${b.t.split(/: /)[0].length>42?' long':''}`,style:vars(l)},h('strong',{},b.t.split(/: /)[0]),h('span',{},b.a)),
-    h('div',{class:'info'},h('h2',{},b.t),b.a&&h('p',{},b.a),facts.length?h('dl',{},facts.map(f=>[h('dt',{},f[0]),h('dd',{},f[1])])):null,b.note&&h('p',{class:'note'},b.note),
+    h('div',{class:'info'},b.t.includes(': ')&&h('h2',{},b.t.slice(b.t.indexOf(': ')+2)),!sent&&!b.lent&&!(b.by&&!own)&&h('p',{},own?(b.status==='Reading'?'Saron is reading this one right now. You can ask for it next.':'On the shelf and free to borrow.'):shelfOf(b.shelf)?.kind==='want'?'Saron is looking for this one.':'A friend recommended this one.'),facts.length?h('dl',{},facts.map(f=>[h('dt',{},f[0]),h('dd',{},f[1])])):null,b.note&&h('p',{class:'note'},b.note),
       sent&&h('p',{class:'hint'},'You recommended this. Only you see it here until Saron adds it.'),b.lent&&h('p',{},'Someone has this one right now. You can still ask for it next.'),
-      h('div',{class:'acts'},!sent&&h('button',{class:'btn',onclick:()=>{d.close();request(b,own)}},own?(b.lent?'Ask for it next':'Ask to borrow'):'Offer to lend it'),
+      h('div',{class:'acts'},!sent&&h('button',{class:'btn',onclick:()=>{d.close();request(b,own)}},own?(b.lent||b.status==='Reading'?'Ask for it next':'Ask to borrow'):'Offer to lend it'),
         sent&&h('button',{class:'btn quiet',onclick:()=>{mine=mine.filter(m=>m!==b);tidy();save();d.close();draw()}},'Take it off the shelf'),h('button',{class:'btn quiet',onclick:()=>d.close()},'Put it back')))));
 }
 /* Requests go to Saron's inbox through FormSubmit. If that fails, the visitor can send the email themselves. */
@@ -580,7 +581,7 @@ const ROOM=()=>`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"
 function request(b,own){
   const name=h('input',{required:true,autocomplete:'name'}),msg=h('textarea',{});
   sender(own?`Borrow ${b.t}`:`Lend Saron ${b.t}`,(own&&D.area?`Borrowing is for ${D.area} only. `:'')+(D.email?'This goes straight to Saron’s inbox.':'Copy this request and send it to Saron.'),[field('Your name',name),field('Anything to add? (optional)',msg)],name,
-    ()=>({s:own?`Can I borrow ${b.t}?`:`I can lend you ${b.t}`,b:`Hi Saron,\n\n${own?`Could I borrow ${b.t}${b.a?' by '+b.a:''}${b.lent?' when it’s back':''}?`:`I have ${b.t}${b.a?' by '+b.a:''} and can lend it to you.`}${msg.value.trim()?'\n\n'+msg.value.trim():''}\n\n${name.value.trim()}`}));
+    ()=>({s:own?`Can I borrow ${b.t}?`:`I can lend you ${b.t}`,b:`Hi Saron,\n\n${own?`Could I borrow ${b.t}${b.a?' by '+b.a:''}${b.lent?' when it’s back':b.status==='Reading'?' when you’re done with it':''}?`:`I have ${b.t}${b.a?' by '+b.a:''} and can lend it to you.`}${msg.value.trim()?'\n\n'+msg.value.trim():''}\n\n${name.value.trim()}`}));
 }
 function recommend(){
   const t=h('input',{required:true}),a=h('input',{}),name=h('input',{required:true,autocomplete:'name'}),why=h('textarea',{});let done;
