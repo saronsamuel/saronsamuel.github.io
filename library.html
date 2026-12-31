@@ -65,6 +65,16 @@ h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.05;font-weight:700}
 .grow{transition:transform .8s ease-out;transform-origin:56px 176px}
 /* stacks settle downwards when something is pulled out */
 .flat .spine,.ontop .art{transition:transform .16s,bottom .22s cubic-bezier(.5,0,.9,.6)}
+/* corkboard */
+.cork{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 18px;padding:26px 22px 28px;border:9px solid var(--plank);box-shadow:inset 0 0 0 2px #4a2d17,inset 0 5px 14px #0005;background:radial-gradient(#8a5a2c 1.1px,transparent 1.6px) 0 0/13px 11px,radial-gradient(#e2b983 1.2px,transparent 1.7px) 6px 5px/17px 15px,radial-gradient(#a06d3a 1px,transparent 1.5px) 3px 9px/9px 19px,#c99860}
+.sticky{position:relative;width:156px;min-height:146px;padding:26px 13px 12px;border:0;text-align:left;background:var(--n);color:#1f1a12;font-size:.94rem;line-height:1.3;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;rotate:var(--r);box-shadow:2px 5px 9px #0005;transition:rotate .16s,transform .16s}
+.sticky::before{content:"";position:absolute;top:7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 18%,transparent 40%),var(--p);box-shadow:1px 3px 3px #0006}
+.sticky span{flex:1;white-space:pre-wrap}.sticky i{font-style:normal;font-weight:700;font-size:.86rem;text-align:right}
+button.sticky{cursor:pointer}@media(hover:hover){.sticky:hover{rotate:0deg;transform:scale(1.04)}}
+.sticky.blank{align-items:center;justify-content:center;text-align:center;font-weight:700;background:#fff;box-shadow:2px 5px 9px #0005}.sticky.blank span{flex:none}
+.sticky:focus-visible{outline-color:#16181d}
+.swatches{display:flex;gap:10px;border:0;margin:0;padding:0}.swatches legend{font-weight:600;font-size:.94rem;padding:0;margin-bottom:.35rem}
+.swatches label{width:38px;height:38px;background:var(--n);cursor:pointer;box-shadow:1px 2px 4px #0004}.swatches input{position:absolute;opacity:0;width:1px;height:1px}.swatches label:has(:checked){outline:3px solid var(--ink);outline-offset:2px}.swatches label:has(:focus-visible){outline-color:var(--hot)}
 /* ways a book can sit: leaning on its neighbour, lying in a stack, or facing out */
 .lean .spine{left:var(--off);right:auto;width:calc(var(--bw) - 1px);rotate:calc(-1*var(--deg));transform-origin:0 100%}
 .lean .spine b{max-width:calc(var(--bw) - 9px)}
@@ -203,7 +213,7 @@ const b64=t=>btoa(unescape(encodeURIComponent(t))),un=t=>{try{return decodeURICo
 const vault=JSON.parse(document.getElementById('vault').textContent),version=vault.v;
 let D=vault.data;D.email=un(D.email||'');
 const published=structuredClone(D);
-let pos={},poses={},mine=[],editing=false,query='';
+let pos={},poses={},mine=[],myNotes=[],editing=false,query='';
 
 const CLOTH=[['#c2a04a','#1f1a12'],['#b48a5c','#1f1a12'],['#2f5a45','#fff'],['#93a9b8','#16181d'],['#ebe5d6','#1f1a12'],['#7c2632','#fff'],['#2f4668','#fff'],['#a3a68a','#1f1a12'],['#5d3b52','#fff']];
 const hash=s=>{let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}x^=x>>>15;x=Math.imul(x,2246822519);return(x^x>>>13)>>>0};
@@ -220,9 +230,9 @@ const find=id=>D.books.find(b=>b.id===id)||mine.find(b=>b.id===id);
 
 const wantsEdit=()=>/[#&]edit\b/.test(location.hash);
 function start(){
-  editing=wantsEdit();D=structuredClone(published);mine=[];pos={};poses={};
+  editing=wantsEdit();D=structuredClone(published);mine=[];myNotes=[];pos={};poses={};
   if(editing){const d=store.get('draft2');if(d&&d.v===version)D=d.data}
-  else{const v=store.get('visit2');if(v){mine=v.mine||[];if(v.v===version){pos=v.pos||{};poses=v.poses||{}}}}
+  else{const v=store.get('visit2');if(v){mine=v.mine||[];myNotes=(v.notes||[]).filter(n=>!(D.notes||[]).some(m=>m.t===n.t));if(v.v===version){pos=v.pos||{};poses=v.poses||{}}}}
   tidy();draw();
 }
 /* Earlier versions of this page kept drafts encrypted. This brings one into the current library. */
@@ -245,11 +255,37 @@ function tidy(){
 }
 function save(){
   if(editing){const by=new Map(D.books.map(b=>[b.id,b])),list=[];for(const s of D.shelves)for(const id of pos[s.id]){const b=by.get(id);if(b){b.shelf=s.id;list.push(b)}}D.books=list}
-  if(!store.set(editing?'draft2':'visit2',editing?{v:version,data:D}:{v:version,pos,poses,mine})&&editing)say('This browser can’t save drafts. Download the page before you close it.');
+  if(!store.set(editing?'draft2':'visit2',editing?{v:version,data:D}:{v:version,pos,poses,mine,notes:myNotes})&&editing)say('This browser can’t save drafts. Download the page before you close it.');
   const r=document.getElementById('reset');if(r)r.hidden=!changed();
 }
 const changed=()=>moved()||Object.keys(poses).length>0||water()>0;
 const moved=()=>D.shelves.some(s=>pos[s.id].filter(id=>!mine.some(m=>m.id===id)).join()!==D.books.filter(b=>b.shelf===s.id).map(b=>b.id).join());
+
+/* ---------- corkboard ---------- */
+/* Notes reach Saron by email, like recommendations. The ones Saron adds here are published for everyone. */
+const PAPER={yellow:'#ffe680',pink:'#ffc2d4',green:'#cdeba8',blue:'#bfe0f7',orange:'#ffd0a0'},NOTE_MAX=140;
+function sticky(n){
+  const k=hash(n.t+n.by),own=myNotes.includes(n),open=editing?()=>noteForm(n):own&&(()=>myNote(n));
+  return h(open?'button':'div',{type:open?'button':null,class:'sticky',style:{'--n':PAPER[n.c]||PAPER.yellow,'--r':(k%9-4)*.9+'deg','--p':['#c62f36','#2f6fb5','#2c8a57','#e0a526'][(k>>>6)%4]},onclick:open||null},h('span',{},n.t),n.by&&h('i',{},n.by));
+}
+const corkboard=()=>h('section',{'aria-label':'Notes from friends'},h('header',{},h('h2',{},'Notes from friends')),h('div',{class:'cork'},[...(D.notes||[]),...myNotes].map(sticky),
+  h('button',{type:'button',class:'sticky blank',style:{'--r':'-2deg','--p':'#c62f36'},onclick:()=>editing?noteForm():leaveNote()},h('span',{},editing?'Add a note':'Leave a note'))));
+function paper(v){const f=h('fieldset',{class:'swatches'},h('legend',{},'Color'),Object.entries(PAPER).map(([k,c])=>{const r=h('input',{type:'radio',name:'paper',value:k,'aria-label':k});r.checked=k===v;return h('label',{style:{'--n':c},title:k},r)}));return{el:f,get value(){return f.querySelector(':checked')?.value||'yellow'}}}
+function leaveNote(){
+  const t=h('textarea',{required:true,maxlength:NOTE_MAX}),name=h('input',{required:true,autocomplete:'name',maxlength:40}),c=paper(Object.keys(PAPER)[Math.random()*5|0]),left=h('p',{class:'hint'},`Up to ${NOTE_MAX} characters.`);let done;
+  t.addEventListener('input',()=>left.textContent=`${NOTE_MAX-t.value.length} characters left.`);
+  sender('Leave a note','You’ll see your note on the board right away. Everyone else will see it once Saron pins it up.',[field('Your note',t),left,field('Your name',name),c.el],name,
+    ()=>({s:`A note for your corkboard from ${name.value.trim()}`,b:`Hi Saron,\n\nPlease pin this note to your corkboard:\n\n${t.value.trim()}\n\nFrom: ${name.value.trim()}\nColor: ${c.value}`}),
+    ()=>{if(!done){done={id:uid()};myNotes.push(done)}Object.assign(done,{t:t.value.trim(),by:name.value.trim(),c:c.value});save();draw()});
+}
+function myNote(n){
+  const d=modal('Your note',h('div',{class:'form'},h('h2',{},'Your note'),h('p',{},'Only you see this here until Saron pins it up for everyone.'),h('div',{class:'acts'},h('button',{class:'btn quiet',onclick:()=>{myNotes=myNotes.filter(m=>m!==n);save();d.close();draw()}},'Take it down'),h('button',{class:'btn',onclick:()=>d.close()},'Leave it up'))));
+}
+function noteForm(n){
+  const t=h('textarea',{required:true,maxlength:NOTE_MAX,value:n?.t||''}),by=h('input',{maxlength:40,value:n?.by||''}),c=paper(n?.c||'yellow'),name=n?'Edit note':'Add a note';
+  const d=modal(name,h('form',{class:'form',onsubmit:e=>{e.preventDefault();if(!t.value.trim())return;const o=n||{id:uid()};Object.assign(o,{t:t.value.trim(),by:by.value.trim(),c:c.value});if(!n)(D.notes||=[]).push(o);save();d.close();draw()}},h('h2',{},name),field('Note',t),field('From',by),c.el,
+    h('div',{class:'acts'},h('button',{class:'btn'},n?'Save note':'Pin it up'),n&&h('button',{type:'button',class:'btn quiet',onclick:()=>{D.notes=D.notes.filter(m=>m!==n);save();d.close();draw()}},'Take it down'),h('button',{type:'button',class:'btn quiet',onclick:()=>d.close()},'Cancel'))));
+}
 
 /* ---------- objects on the shelves ---------- */
 const flame=(x,y)=>`<g class="flame"><path d="M${x} ${y}c-8-6-6-13 0-22c6 9 8 16 0 22z" fill="#f0a63c"/><path d="M${x} ${y}c-4-3-3-7 0-12c3 5 4 9 0 12z" fill="#fff0b8"/></g><path class="smoke" d="M${x} ${y-4}q-5-6 0-12t0-12"/>`;
@@ -349,15 +385,17 @@ function fit(el=root){for(const b of el.querySelectorAll('.spine b')){let s=18;b
 function draw(){
   document.body.classList.toggle('editing',editing);
   const search=h('input',{type:'search',placeholder:'Find a book','aria-label':'Find a book',value:query,oninput:e=>{query=e.target.value.trim().toLowerCase();for(const el of root.querySelectorAll('.book'))el.classList.toggle('dim',find(el.dataset.id).obj?!!query:!hit(find(el.dataset.id)))}});
+  const shelves=D.shelves.map(s=>h('section',{'aria-label':s.name},
+      h('header',{},h('h2',{},s.name),editing&&h('button',{onclick:()=>shelfForm(s)},'Edit shelf')),
+      h('div',{class:'row','data-shelf':s.id},pos[s.id].map(id=>spine(find(id))))));
+  shelves.splice(Math.max(1,D.shelves.findLastIndex(s=>s.kind==='have')+1),0,corkboard());
   root.replaceChildren(h('main',{class:'wrap'},
     h('div',{class:'top'},h('div',{},h('h1',{},D.name),h('p',{},editing?'Drag books to arrange them. Open one to change its details.':'Pick books up, shuffle them along their shelf, and open one to borrow it. '+'Your rearranging stays in your own browser.'),!editing&&D.area&&h('p',{class:'who'},h('strong',{},`Borrowing is for ${D.area} only.`),' Anyone can recommend a book, no matter how far away.')),
       h('div',{class:'tools'},search,!editing&&h('button',{class:'btn',onclick:recommend},'Recommend a book'))),
-    h('div',{class:'case'},D.shelves.map(s=>h('section',{'aria-label':s.name},
-      h('header',{},h('h2',{},s.name),editing&&h('button',{onclick:()=>shelfForm(s)},'Edit shelf')),
-      h('div',{class:'row','data-shelf':s.id},pos[s.id].map(id=>spine(find(id))))))),
+    h('div',{class:'case'},shelves),
     h('div',{class:'foot'},!editing&&h('button',{class:'link',id:'reset',hidden:!changed(),onclick:()=>{pos={};poses={};mood='';store.del('plant');tidy();save();draw();say('Books put back.')}},'Put everything back'),!editing&&location.protocol==='file:'&&h('button',{class:'link',onclick:()=>{location.hash='edit'}},'Edit library'))),
     editing?h('div',{class:'edit'},h('p',{},h('strong',{},'You’re editing. '),'Changes stay in this browser until you download the page and upload it to your site.'),
-      h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>objForm()},'Add an object'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
+      h('button',{class:'btn quiet',onclick:()=>bookForm()},'Add a book'),h('button',{class:'btn quiet',onclick:pasteForm},'Paste a list'),h('button',{class:'btn quiet',onclick:()=>objForm()},'Add an object'),h('button',{class:'btn quiet',onclick:()=>noteForm()},'Add a note'),h('button',{class:'btn quiet',onclick:()=>shelfForm()},'Add a shelf'),
       h('button',{class:'btn quiet',onclick:settings},'Settings'),store.get('draft')?.d&&h('button',{class:'btn quiet',onclick:oldDraft},'Bring in earlier changes'),h('button',{class:'btn quiet',onclick:()=>{location.hash=''}},'See it as a visitor'),h('button',{class:'btn',onclick:download},'Download page')):'');
   root.querySelectorAll('.case .row').forEach(arrange);fit();
 }
